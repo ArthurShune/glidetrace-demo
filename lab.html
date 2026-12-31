@@ -2586,46 +2586,50 @@ function approachFrame(
           `<button data-seek="${t}"><small>${Math.floor(t / 60)}∶${String(Math.floor(t % 60)).padStart(2, "0")}</small> ${s}</button>`,
       )
       .join("");
-    let retry;
+    // WebKit can report a completed seek even when its media clock is still frozen.
+    // Check for progress after the seek. Only restart a stalled chapter once.
+    let retry, generation=0;
+    const help=document.createElement("p");
+    help.className="caption";
+    help.hidden=true;
+    help.setAttribute("role","status");
+    container.before(help);
+    const alternate=(time)=>{
+      help.innerHTML=`Playback paused at this chapter. <a href="${name}.mp4#t=${time}">Open video at this chapter</a> or <a href="${name}.html">read the transcript</a>.`;
+      help.hidden=false;
+    };
+    v.addEventListener("playing",()=>{help.hidden=true});
     bindAll("[data-seek]", (el) => {
       clearTimeout(retry);
-      if (v.error) {
-        error();
-        return;
-      }
-      const at = Number(el.dataset.seek);
+      const token=++generation, at=Number(el.dataset.seek);
+      help.hidden=true;
+      if (v.error) {error();return}
+      const play=()=>v.play().catch(e=>{if(token===generation&&e.name!=="AbortError")alternate(at)});
+      const observe=(reset=false,begin=performance.now())=>{
+        if(token!==generation||v.ended||v.paused||v.error||Math.abs(v.currentTime-at)>.22)return;
+        const age=performance.now()-begin;
+        const wait=()=>{ retry=setTimeout(()=>observe(reset,begin),700) };
+        const buffered=Array.from({length:v.buffered.length},(_,i)=>[v.buffered.start(i),v.buffered.end(i)]).some(([a,b])=>a<=at+.12&&b>at+.8);
+        if(age<1800||(!buffered&&age<8500)||v.seeking&&age<4800){wait();return}
+        if(reset){alternate(at);return}
+        const shown=Array.from(v.textTracks).some(t=>t.mode==="showing");
+        v.addEventListener("loadedmetadata",()=>{
+          if(token!==generation)return;
+          if(shown)captions();
+          if(Math.abs(v.currentTime-at)>.12)v.currentTime=at;
+          retry=setTimeout(()=>observe(true),800);
+        },{once:true});
+        v.src=name+".mp4#t="+at;
+        play();
+      };
       v.currentTime = at;
       v.scrollIntoView({ block: "center" });
-      v.play().catch(() => {});
-      // A WebKit decoder can stall after repeated seeks even with the next
-      // seconds already buffered. Restart once, never after a pause or a new seek.
-      retry = setTimeout(() => {
-        if (
-          v.paused ||
-          v.seeking ||
-          v.error ||
-          v.readyState !== 2 ||
-          Math.abs(v.currentTime - at) > 0.22
-        )
-          return;
-        for (let i = 0; i < v.buffered.length; i++)
-          if (v.buffered.start(i) <= at + 0.1 && v.buffered.end(i) > at + 1) {
-            const show = track.track.mode === "showing";
-            v.load();
-            v.addEventListener(
-              "loadedmetadata",
-              () => {
-                if (show) captions();
-                v.currentTime = at;
-              },
-              { once: true },
-            );
-            v.play().catch(() => {});
-            break;
-          }
-      }, 1800);
+      play();
+      const begin=performance.now();
+      retry=setTimeout(()=>observe(false,begin),2000);
     });
     stopFilm = () => {
+      ++generation;
       clearTimeout(retry);
       v.removeEventListener("error", error);
       v.removeEventListener("loadedmetadata", captions);
