@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#070e17">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>GlideTrace · Arthur Shune · SkyMesa Systems Inc.</title>
-<meta name="description" content="Arthur Shune reviews real skydives with outside video, FlySight and a wristwatch. A film from SkyMesa Systems Inc.">
+<meta name="description" content="Two speed runs at 208 mph. Which one was steadier? Arthur Shune puts the next eight comparable jumps to the test with GlideTrace.">
 <meta property="og:title" content="GlideTrace — Arthur Shune">
-<meta property="og:description" content="Review a skydive with video and flight data. A film from SkyMesa Systems Inc.">
+<meta property="og:description" content="Two speed runs at 208 mph. Which one was steadier? A film by SkyMesa Systems Inc.">
 <meta property="og:image" content="https://arthurshune.github.io/glidetrace-demo/wingsuit.jpg">
 <meta property="og:url" content="https://arthurshune.github.io/glidetrace-demo/presentation/">
 <link rel="icon" href="../mark.svg">
@@ -42,14 +42,14 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 .play span{padding-left:1em;border-left:1px solid #b0bed1;font:400 .9em Plex,monospace;color:#314359}
 .cover:hover .play{background:#c4f3ff}
 .skyline{bottom:0;left:0;right:0;width:100%;height:17%;color:var(--sky);pointer-events:none}
-.credit .by{color:#ccdeeb;font-weight:500;letter-spacing:0;border-left:1px solid #7992a9;padding-left:1em}
+.onfilm{position:absolute;z-index:2;right:3.9%;bottom:14.5%;font:500 clamp(12px,1.16cqw,18px) Plex,monospace;letter-spacing:.04em;text-shadow:0 2px 3px #031424;color:#e4f6fd}.credit .by{color:#ccdeeb;font-weight:500;letter-spacing:0;border-left:1px solid #7992a9;padding-left:1em}
 .load{bottom:12%;width:100%;text-align:center;pointer-events:none}
 .load span{font-size:15px;background:#050e1edf;color:#fff;padding:.5em 1em;border-radius:6px}
 .tools,.tools a,.tools button{display:flex;align-items:center}
-.tools{gap:clamp(17px,2.5cqw,42px);padding:1.6em 3px 0;color:#bfcede;font-size:clamp(14px,1.2cqw,18px);font-weight:650;line-height:1.3}
+.tools{gap:clamp(13px,2cqw,33px);flex-wrap:wrap;padding:1.6em 3px 0;color:#bfcede;font-size:clamp(14px,1.2cqw,18px);font-weight:650;line-height:1.3}
 .tools button,.tools a{min-height:38px;gap:9px}
 .tools svg{width:1.3em;height:1.3em}
-.tools .try{margin-left:auto;color:var(--sky)}
+.tools .try{margin-left:auto}.tools .compare{color:var(--sky)}
 .tools a:hover,.tools button:hover,.tools button[aria-expanded=true]{color:white;text-decoration:underline;text-underline-offset:4px}
 .tools button[aria-expanded=true] svg{color:var(--sky)}
 .support{font-size:15px;text-align:center;color:#f4f8fb;margin:.8em 0}.support a{text-decoration:underline}
@@ -73,9 +73,9 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
  .tools{margin:0 5.5%;display:grid;grid-template-columns:1fr auto;padding-top:1em;gap:7px 10px}
  .tools button,.tools a{min-height:41px;gap:7px}
  .tools a:nth-of-type(1){grid-area:2/1}.tools a:nth-of-type(2){grid-area:2/2}
- .tools .try{grid-area:1/2;margin-left:0}
+ .tools .compare{grid-area:1/2}.tools .try{grid-area:3/1;margin-left:0}.tools .long{grid-area:3/2}.tools a:nth-of-type(2){grid-area:2/2}.tools{grid-template-columns:minmax(0,1fr) auto}
  .chapters{margin:12px 5.5%;grid-template-columns:1fr}
- .skyline{height:9%}
+ .skyline{height:9%}.onfilm{display:none}
  .started{aspect-ratio:16/9}
  .support{padding:0 20px}
 }
@@ -91,601 +91,240 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 <main>
 <article class="film" aria-label="GlideTrace by Arthur Shune">
 <div class="stage" id="stage">
-<video id="player" src="../presentation.mp4" playsinline controls preload="none" aria-label="GlideTrace presentation by Arthur Shune" poster="../wingsuit.jpg">
+<video id="player" src="../pitch.mp4" playsinline controls preload="none" aria-label="GlideTrace silent pitch by Arthur Shune" poster="../wingsuit.jpg">
 <track kind="captions" srclang="en" label="English">
 </video>
 <div class="cover" id="cover" hidden>
 <div class="credit"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m2 29 6-16L26 5 15 17l-6 12zm11-5L31 7l-7 20-5-6-5 10z"/></svg>Arthur Shune<span class="by">SkyMesa Systems Inc.</span></div>
 <div class="copy"><h1>GlideTrace</h1>
-<p class="subtitle">Review a skydive with video<br>and flight data.</p>
-<button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4q0-2.3 2.1-1.1l14.2 8.4q2.1 1.3 0 2.6L7.1 21.7Q5 22.9 5 20.6z"/></svg>Play presentation<span>8:33</span></button></div>
+<p class="subtitle">Two speed runs at 208 mph.<br>Which one was steadier?</p>
+<button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4q0-2.3 2.1-1.1l14.2 8.4q2.1 1.3 0 2.6L7.1 21.7Q5 22.9 5 20.6z"/></svg>Play film<span>3:18 · Silent</span></button></div>
 <img src="../wingsuit.jpg" width="936" height="624" fetchpriority="high" alt="Arthur Shune above the desert on his first wingsuit jump">
+<span class="onfilm">WINGSUIT &nbsp; / &nbsp; #201</span>
 <svg class="skyline" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#57dcff" stop-opacity=".19"/><stop offset="1" stop-color="#57dcff" stop-opacity=".015"/></linearGradient></defs>
 <path d="M0,78.54 L40,72.82 L80,76.32 L120,72.36 L160,43.56 L200,33.84 L240,68.28 L280,84.84 L320,76.78 L360,76.2 L400,75.78 L440,81.5 L480,85.7 L520,77.34 L560,81.92 L600,86.2 L640,77.32 L680,80.66 L720,87.76 L760,76.64 L800,76.36 L840,85.6 L880,78.02 L920,75.0 L960,52.18 L1000,20.1 L1040,68.98 L1080,78.78 L1120,71.64 L1160,77.08 L1200,62.44 L1200,100 H0Z" stroke="none" fill="url(#fill)"/><path d="M0,78.54 L40,72.82 L80,76.32 L120,72.36 L160,43.56 L200,33.84 L240,68.28 L280,84.84 L320,76.78 L360,76.2 L400,75.78 L440,81.5 L480,85.7 L520,77.34 L560,81.92 L600,86.2 L640,77.32 L680,80.66 L720,87.76 L760,76.64 L800,76.36 L840,85.6 L880,78.02 L920,75.0 L960,52.18 L1000,20.1 L1040,68.98 L1080,78.78 L1120,71.64 L1160,77.08 L1200,62.44" opacity=".8" vector-effect="non-scaling-stroke"/><circle cx="200" cy="33.84" r="4.5" stroke="#081726" stroke-width="2" fill="#a9f6ff"/><circle cx="1000" cy="20.1" r="4.5" stroke="#081726" stroke-width="2" fill="#a9f6ff"/>
 </svg></div>
 <div class="load" id="loading" role="status" hidden><span>Loading film…</span></div></div>
-<noscript><p class="support"><a href="../presentation.mp4">Watch GlideTrace</a> · Arthur Shune · SkyMesa Systems Inc.</p></noscript>
-<div id="fallback" class="support" role="status" hidden>Having trouble playing the film? <a href="../presentation.mp4">Open the video directly</a> or <a href="../presentation.html">read the transcript</a>.</div>
+<noscript><p class="support"><a href="../pitch.mp4">Watch GlideTrace</a> · Arthur Shune · SkyMesa Systems Inc.</p></noscript>
+<div id="fallback" class="support" role="status" hidden>Having trouble playing the film? <a href="../pitch.mp4">Open the video directly</a> or <a href="../pitch.html">read the transcript</a>.</div>
 <nav class="tools" aria-label="Film options">
 <button type="button" id="scenes" aria-expanded="false" aria-controls="chapters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="5.5" height="6" rx="1"/><rect x="2.5" y="14" width="5.5" height="6" rx="1"/><path d="M12 7h10M12 17h10"/></svg>Chapters</button>
-<a href="../presentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5Z"/><path d="M14 2v5h5M8 11h8M8 15h8M8 19h5"/></svg>Transcript</a>
-<a href="../presentation.mp4" download="GlideTrace.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download MP4</a>
-<a class="try" href="../index.html">Interactive replay<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a href="../pitch.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l4 4v16H5Z"/><path d="M14 2v5h5M8 11h8M8 15h8M8 19h5"/></svg>Read along</a>
+<a href="../pitch.mp4" download="GlideTrace.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</a>
+<a class="long" href="../lab.html#presentation">Walkthrough · 8:33</a>
+<a class="try" href="../index.html">Replay jumps<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="compare" href="../compare.html">Try the comparison →</a>
 </nav>
 <section class="chapters" id="chapters" aria-label="Chapters" hidden>
-<button type="button" data-seek="0"><time datetime="PT0S">0:00</time>My first wingsuit jump</button><button type="button" data-seek="27"><time datetime="PT27S">0:27</time>Two drops in fall rate</button><button type="button" data-seek="110"><time datetime="PT110S">1:50</time>From FlySight to replay</button><button type="button" data-seek="193"><time datetime="PT193S">3:13</time>Comparing the next jump</button><button type="button" data-seek="233"><time datetime="PT233S">3:53</time>Two canopy approaches</button><button type="button" data-seek="292.5"><time datetime="PT292.5S">4:52</time>Lining up the clocks</button><button type="button" data-seek="352"><time datetime="PT352S">5:52</time>Checking speed estimates</button><button type="button" data-seek="391"><time datetime="PT391S">6:31</time>After a tumble on exit</button><button type="button" data-seek="452.8"><time datetime="PT452.8S">7:32</time>Two flights in the same suit</button><button type="button" data-seek="475.25"><time datetime="PT475.25S">7:55</time>Testing eight later jumps</button>
-<p class="fine">The opening trace shows wrist rotation on jump 201. The film uses Arthur Shune’s recordings and synthetic narration. The import example uses shifted dates and locations. <a href="../summary.pdf">One-page overview</a></p>
+<button type="button" data-seek="0"><time datetime="PT0S">0:00</time>Two jumps at 208 mph</button><button type="button" data-seek="18.75"><time datetime="PT18.75S">0:18</time>Why I built GlideTrace</button><button type="button" data-seek="38.25"><time datetime="PT38.25S">0:38</time>From FlySight to a saved test</button><button type="button" data-seek="67.5"><time datetime="PT67.5S">1:07</time>The first match</button><button type="button" data-seek="74.75"><time datetime="PT74.75S">1:14</time>Did it last?</button><button type="button" data-seek="108.5"><time datetime="PT108.5S">1:48</time>Two canopy approaches</button><button type="button" data-seek="127.5"><time datetime="PT127.5S">2:07</time>Checking the clocks</button><button type="button" data-seek="161.75"><time datetime="PT161.75S">2:41</time>Testing the measurements</button><button type="button" data-seek="182.0"><time datetime="PT182.0S">3:02</time>A question for instructors</button>
+<p class="fine">The cover shows a wrist recording from jump 201. This silent film uses Arthur Shune’s jumps. The import example uses shifted dates and locations. <a href="../summary.pdf">One-page overview</a></p>
 </section>
 </article>
 </main>
 <script type="text/plain" id="cues">WEBVTT
 
-00:00:00.250 --> 00:00:04.750
-Could you spot a hand movement just by
-looking at this flight path?
+00:00:00.080 --> 00:00:03.385
+These are two of my speed skydives. My best
+three seconds
 
-00:00:05.200 --> 00:00:08.000
-Watch what happens in six seconds.
+00:00:03.385 --> 00:00:06.690
+on each one averaged two hundred and eight
+miles an hour.
 
-00:00:08.300 --> 00:00:12.800
-The arms go back. Then the wings open again.
+00:00:06.830 --> 00:00:11.690
+If that’s all I wrote in my logbook, I’d
+miss what happened here.
 
-00:00:13.150 --> 00:00:16.500
-The watch picks up two bursts of motion.
+00:00:11.830 --> 00:00:14.574
+I lost less speed on the second jump.
 
-00:00:16.900 --> 00:00:20.650
-The course over the ground changes very
-little.
+00:00:14.574 --> 00:00:18.690
+Was I getting more consistent, or was that
+just one good jump?
 
-00:00:21.150 --> 00:00:23.817
-GlideTrace brings those views together,
+00:00:18.830 --> 00:00:22.718
+I’m Arthur Shune. I’m an aerospace engineer
+and a skydiver.
 
-00:00:23.817 --> 00:00:26.150
-so you can check what you remember.
+00:00:22.718 --> 00:00:25.440
+That question is why I built GlideTrace.
 
-00:00:27.240 --> 00:00:30.200
-One skydive. Two dips in downward speed.
+00:00:25.580 --> 00:00:28.442
+Usually, I talk through a jump with my
+coach,
 
-00:00:30.600 --> 00:00:32.636
-Which time did the jumper
+00:00:28.442 --> 00:00:31.940
+then try to remember what to check on the
+next one.
 
-00:00:32.636 --> 00:00:34.750
-actually slow down overall?
+00:00:32.080 --> 00:00:34.753
+GlideTrace saves that question in my log.
 
-00:00:35.800 --> 00:00:38.500
-Watch the length of the first arrow.
+00:00:34.753 --> 00:00:38.190
+Every new jump gets checked against the same
+rules.
 
-00:00:38.850 --> 00:00:42.700
-It tips forward as horizontal speed nearly
-doubles.
-
-00:00:43.120 --> 00:00:45.580
-But the total stays right around a
-
-00:00:45.580 --> 00:00:48.180
-hundred and fifty-nine miles an hour.
-
-00:00:50.720 --> 00:00:54.170
-That arrow gets shorter, and the path gets
-shallower.
-
-00:00:54.670 --> 00:00:56.184
-Together, they explain a
-
-00:00:56.184 --> 00:00:58.970
-fifty-six-mile-an-hour drop in downward
-speed.
-
-00:00:59.270 --> 00:01:00.441
-See that break?
-
-00:01:00.441 --> 00:01:03.370
-Three unreliable readings were left out.
-
-00:01:03.720 --> 00:01:05.931
-We can compare the two ends without
-
-00:01:05.931 --> 00:01:08.020
-guessing what happened in between.
-
-00:01:10.300 --> 00:01:12.450
-Look at the two numbers side by side.
-
-00:01:12.820 --> 00:01:16.440
-Total speed over the ground fell by about
-fifty miles an hour.
-
-00:01:16.750 --> 00:01:18.982
-That explains about forty-four of
-
-00:01:18.982 --> 00:01:21.280
-the fifty-six lost on the way down.
-
-00:01:21.600 --> 00:01:24.470
-The change in direction accounts for the
-other twelve.
-
-00:01:24.900 --> 00:01:28.660
-We're measuring the flight path. The
-jumper's posture is still a mystery.
-
-00:01:29.700 --> 00:01:31.858
-Now it's your turn. On another jump,
-
-00:01:31.858 --> 00:01:33.900
-downward speed drops by twenty-one.
-
-00:01:34.300 --> 00:01:37.550
-Does most of that come from slowing down, or
-changing direction?
-
-00:01:39.650 --> 00:01:43.500
-Follow the tip of the arrow. The answer is
-direction.
-
-00:01:45.570 --> 00:01:49.220
-Slide either endpoint a fraction of a
-second, and that answer holds up.
-
-00:01:50.320 --> 00:01:52.513
-Here's how that debrief starts,
-
-00:01:52.513 --> 00:01:54.500
-in the actual GlideTrace app.
-
-00:01:54.850 --> 00:01:56.961
-We're replaying two archived
-
-00:01:56.961 --> 00:01:59.000
-jumps in an empty local log.
-
-00:01:59.350 --> 00:02:01.343
-Choose a copied flight folder.
-
-00:02:01.343 --> 00:02:04.300
-The app verifies the files and finds the
-jump.
-
-00:02:04.650 --> 00:02:08.550
-For this replay, we restore the original
-activity labels and weather.
-
-00:02:11.300 --> 00:02:15.100
-Open self coaching. The app has picked out a
-change in speed.
-
-00:02:15.500 --> 00:02:19.050
-Play those few seconds, or move through them
-one sample at a time.
-
-00:02:19.550 --> 00:02:21.793
-On this run, a loss of total speed
-
-00:02:21.793 --> 00:02:24.420
-accounts for a little over half the drop.
-
-00:02:24.800 --> 00:02:28.535
-That's a useful place to start a
-conversation with a coach.
-
-00:02:28.535 --> 00:02:30.900
-What would you check on the next jump?
-
-00:02:31.780 --> 00:02:35.600
-Let's ask whether the jumper held downward
-speed more consistently.
-
-00:02:36.030 --> 00:02:39.600
-We'll look from twelve to twenty-five
-seconds after exit,
-
-00:02:39.600 --> 00:02:41.200
-using one-second averages.
-
-00:02:41.590 --> 00:02:43.377
-How big was the largest dip
-
-00:02:43.377 --> 00:02:45.610
-between averages two seconds apart?
-
-00:02:46.030 --> 00:02:49.448
-Save that question, and the original
-measurement stays with it,
-
-00:02:49.448 --> 00:02:50.730
-even if the log changes.
-
-00:02:52.300 --> 00:02:56.200
-Here comes the next jump. Same task, similar
-conditions.
-
-00:02:56.620 --> 00:02:58.691
-GlideTrace picks the first eligible
-
-00:02:58.691 --> 00:03:01.050
-recording and answers the saved question.
-
-00:03:01.450 --> 00:03:04.041
-The biggest dip went from thirteen point
-
-00:03:04.041 --> 00:03:06.380
-two to nine point five miles an hour.
-
-00:03:06.780 --> 00:03:09.177
-The best three seconds barely changed.
-
-00:03:09.177 --> 00:03:12.250
-Both runs were right around two hundred and
-eight.
-
-00:03:13.230 --> 00:03:15.356
-It's tempting to stop right there.
-
-00:03:15.356 --> 00:03:17.300
-But look at the rest of the log.
-
-00:03:17.650 --> 00:03:20.263
-The next entry was a different task.
-
-00:03:20.263 --> 00:03:22.240
-A later recording has a gap.
-
-00:03:22.580 --> 00:03:24.836
-The app keeps both in view and
-
-00:03:24.836 --> 00:03:27.020
-explains why they don't count.
-
-00:03:27.330 --> 00:03:29.942
-Eight later jumps met the comparison rules,
-
-00:03:29.942 --> 00:03:32.080
-including the ones with bigger dips.
-
-00:03:33.250 --> 00:03:35.537
-The middle value across those eight runs
-
-00:03:35.537 --> 00:03:37.600
-was thirteen point six miles an hour.
-
-00:03:37.990 --> 00:03:40.054
-That's close to where we started,
-
-00:03:40.054 --> 00:03:42.300
-even with a personal best in the mix.
-
-00:03:42.690 --> 00:03:45.315
-The same jumper, in the same clothes,
-
-00:03:45.315 --> 00:03:47.180
-got very different results.
-
-00:03:47.530 --> 00:03:49.658
-We found a better pair of numbers.
-
-00:03:49.658 --> 00:03:52.030
-We haven't shown a lasting improvement.
-
-00:03:53.250 --> 00:03:55.491
-What if you never make a speed jump?
-
-00:03:55.491 --> 00:03:57.550
-Take a look at these two landings.
-
-00:03:57.800 --> 00:04:00.041
-Same day, similar final directions,
-
-00:04:00.041 --> 00:04:02.220
-similar winds in the weather model.
-
-00:04:02.570 --> 00:04:04.434
-The estimated landing points
-
-00:04:04.434 --> 00:04:06.490
-are about thirteen meters apart.
-
-00:04:06.880 --> 00:04:09.254
-Were the approaches that close when the
-
-00:04:09.254 --> 00:04:11.450
-jumper was about two hundred feet up?
-
-00:04:11.940 --> 00:04:15.360
-Rewind both tracks to the same height above
-the field.
-
-00:04:15.660 --> 00:04:16.985
-At sixty meters up,
-
-00:04:16.985 --> 00:04:19.900
-the paths were about forty-six meters apart.
-
-00:04:20.800 --> 00:04:23.129
-Each trace stays in its original
-
-00:04:23.129 --> 00:04:25.600
-position relative to the other one.
-
-00:04:26.000 --> 00:04:28.304
-If we dragged the two landing points
-together,
-
-00:04:28.304 --> 00:04:31.050
-we'd be changing the very thing we're trying
-to measure.
-
-00:04:31.770 --> 00:04:34.446
-Those rings matter. Move the height a
-little,
-
-00:04:34.446 --> 00:04:36.250
-and vary the time of touchdown.
-
-00:04:36.520 --> 00:04:38.926
-Allow for the reported position error too.
-
-00:04:38.926 --> 00:04:40.660
-The difference barely survives.
-
-00:04:41.070 --> 00:04:43.764
-Only two of twenty-five comparable pairs
-
-00:04:43.764 --> 00:04:46.130
-from the same day passed that check.
-
-00:04:46.490 --> 00:04:49.212
-A useful question for the debrief is whether
-
-00:04:49.212 --> 00:04:51.510
-the plan or the traffic was different.
-
-00:04:52.850 --> 00:04:54.786
-You can ask all those questions with
-
-00:04:54.786 --> 00:04:56.880
-one flight recorder. So why add a watch?
-
-00:04:57.290 --> 00:04:59.045
-Go back to the second dip.
-
-00:04:59.045 --> 00:05:01.580
-The jumper remembered feeling unsteady.
-
-00:05:02.010 --> 00:05:03.833
-The flight path alone can't tell us
-
-00:05:03.833 --> 00:05:05.960
-whether the wrist moved before the helmet.
-
-00:05:06.420 --> 00:05:08.693
-Turn on motion. Each bar shows the
-
-00:05:08.693 --> 00:05:11.290
-fastest rotation recorded in one second.
-
-00:05:11.730 --> 00:05:13.749
-Both sensors picked up movement nearby.
-
-00:05:13.749 --> 00:05:15.920
-But these instruments have separate clocks.
-
-00:05:16.350 --> 00:05:19.145
-What if we simply line up the two peaks?
-
-00:05:19.145 --> 00:05:20.850
-They'd look simultaneous.
-
-00:05:21.250 --> 00:05:23.381
-We'd be using the answer we
-
-00:05:23.381 --> 00:05:25.740
-want to test to set the clocks.
-
-00:05:26.200 --> 00:05:28.578
-That's why we check the timing
-independently.
-
-00:05:28.578 --> 00:05:30.800
-Here, the wrist timing is only approximate.
-
-00:05:31.800 --> 00:05:33.704
-On the ground, the devices can
-
-00:05:33.704 --> 00:05:35.730
-record a shared pattern of turns.
-
-00:05:36.110 --> 00:05:38.777
-Use markers before and after the session,
-
-00:05:38.777 --> 00:05:41.000
-and hold some back to test the fit.
-
-00:05:41.460 --> 00:05:43.703
-Neither of the two recorded watch
-
-00:05:43.703 --> 00:05:45.880
-jumps had that independent check.
-
-00:05:46.250 --> 00:05:47.816
-So the order stays open.
-
-00:05:47.816 --> 00:05:51.200
-That's something you can take to video, or
-to a coach.
-
-00:05:52.230 --> 00:05:54.406
-There is one improvement we can measure
-today.
-
-00:05:54.406 --> 00:05:56.350
-How well can we recover a missing reading?
-
-00:05:56.790 --> 00:05:59.145
-We hid short blocks of good satellite data
-
-00:05:59.145 --> 00:06:01.280
-across twenty-seven jumps by one pilot.
-
-00:06:01.640 --> 00:06:03.518
-Then we asked two models to
-
-00:06:03.518 --> 00:06:06.000
-estimate the missing downward speeds.
-
-00:06:06.350 --> 00:06:07.922
-One used the flight track.
-
-00:06:07.922 --> 00:06:10.600
-The other added motion from the same
-recorder.
-
-00:06:11.020 --> 00:06:12.501
-Put the hidden points back.
-
-00:06:12.501 --> 00:06:15.040
-Now we can measure how far each estimate
-missed.
-
-00:06:15.460 --> 00:06:17.927
-With motion, the combined error fell by
-about
-
-00:06:17.927 --> 00:06:20.180
-thirty-five percent across the recordings.
-
-00:06:20.610 --> 00:06:24.450
-We matched the model settings and still saw
-a similar benefit.
-
-00:06:24.830 --> 00:06:26.989
-That's a test against hidden readings.
-
-00:06:26.989 --> 00:06:30.090
-We never use estimates to fill gaps in a
-practice score.
-
-00:06:31.350 --> 00:06:35.400
-What would you ask after tumbling out of an
-airplane?
-
-00:06:35.850 --> 00:06:38.754
-For this skydiver, the question was simple.
-
-00:06:38.754 --> 00:06:40.800
-Would the next exit be quieter?
-
-00:06:41.250 --> 00:06:44.243
-Here's what happened on two consecutive
+00:00:38.330 --> 00:00:42.157
+Let me show you. I’m replaying two of my old
 jumps.
 
-00:06:44.243 --> 00:06:47.300
-Watch the first five seconds of helmet
-movement.
+00:00:42.157 --> 00:00:44.940
+I start with a folder from my FlySight.
 
-00:06:47.850 --> 00:06:52.600
-Two big bursts on the first jump. Much less
-rotation on the next.
+00:00:45.080 --> 00:00:52.190
+On jump one eighty-six, I want to know how
+much my fall rate dropped over two seconds.
 
-00:06:53.000 --> 00:06:55.870
-The typical rate fell from a hundred and
+00:00:52.330 --> 00:00:56.010
+I save the largest drop between twelve and
 
-00:06:55.870 --> 00:06:58.600
-fifty degrees per second to sixty-five.
+00:00:56.010 --> 00:00:59.690
+twenty-five seconds after exit. That’s my
+starting point.
 
-00:06:59.100 --> 00:07:01.505
-Ten seconds out, the jumper was falling
+00:00:59.830 --> 00:01:03.411
+GlideTrace checks the next jump against the
+first.
 
-00:07:01.505 --> 00:07:03.850
-about twenty-five miles an hour faster.
+00:01:03.411 --> 00:01:07.440
+Same task, same clothing, similar exit
+height and weather.
 
-00:07:04.250 --> 00:07:08.400
-So, was the rest of that dive more
-consistent too?
+00:01:07.580 --> 00:01:11.135
+This one qualifies. My biggest dip went from
+thirteen
 
-00:07:09.000 --> 00:07:11.959
-Look at the biggest dip in downward speed.
+00:01:11.135 --> 00:01:14.690
+point two to nine point five miles an hour.
 
-00:07:11.959 --> 00:07:14.850
-It actually got larger on the second jump.
+00:01:14.830 --> 00:01:20.440
+That looks like progress. But what happens
+if I bring in the rest of my log?
 
-00:07:15.350 --> 00:07:20.500
-That's a different moment to take to a
-coach. And there's a catch.
+00:01:20.580 --> 00:01:24.260
+The next jump was a different task. Another
+had a gap
 
-00:07:21.000 --> 00:07:24.037
-Both jumps missed the wind limits for an
+00:01:24.260 --> 00:01:27.940
+in the data. I can see why each one was
+skipped.
 
-00:07:24.037 --> 00:07:27.000
-earlier study. GlideTrace kept them out.
+00:01:28.080 --> 00:01:31.760
+Eight jumps qualified. The median drop was
+thirteen point
 
-00:07:27.500 --> 00:07:32.500
-You can learn from a pair without calling it
-proof of progress.
+00:01:31.760 --> 00:01:35.440
+six miles an hour. Right back where I
+started.
 
-00:07:33.000 --> 00:07:37.000
-Now put on a wingsuit. Here's the puzzle.
+00:01:35.580 --> 00:01:38.635
+And look at my smallest dip. I was going
+slower.
 
-00:07:37.400 --> 00:07:40.796
-Nearly identical horizontal speeds through
-the air.
+00:01:38.635 --> 00:01:41.690
+Picking that jump would have told a very
+different story.
 
-00:07:40.796 --> 00:07:43.800
-The same thousand meters of altitude to
-spend.
+00:01:41.830 --> 00:01:45.566
+Now I can send my coach the few seconds I
+want to discuss,
 
-00:07:44.250 --> 00:07:47.014
-Why did one flight cover less ground?
+00:01:45.566 --> 00:01:48.440
+and keep the rest of my log on my laptop.
 
-00:07:47.614 --> 00:07:51.264
-The jumper was coming down faster. Two fewer
-seconds
+00:01:48.580 --> 00:01:51.635
+That same recorder can answer a question
+almost
 
-00:07:51.264 --> 00:07:54.914
-to travel, and about eighty meters less
-ground track.
+00:01:51.635 --> 00:01:54.690
+every skydiver has. How consistent was my
+approach?
 
-00:07:55.314 --> 00:07:58.271
-One recorder and a weather model give us
-that
+00:01:54.830 --> 00:01:58.216
+My landings were about thirteen meters
+apart. But rewind both
 
-00:07:58.271 --> 00:08:01.164
-comparison. Can we test the measurements
-too?
+00:01:58.216 --> 00:02:01.940
+jumps to the same height, and the gap was
+forty-six meters.
 
-00:08:01.614 --> 00:08:05.259
-We hid good satellite readings on eight more
-jumps.
+00:02:02.080 --> 00:02:07.440
+That changes what I’d ask in the debrief.
+Was there traffic? Did I change my plan?
 
-00:08:05.259 --> 00:08:08.414
-Adding motion reduced the error on all
-eight.
+00:02:07.580 --> 00:02:11.322
+Here’s my first wingsuit jump. Watch my arms
+go back,
 
-00:08:08.914 --> 00:08:12.346
-That's the idea behind GlideTrace. Ask one
-question
+00:02:11.322 --> 00:02:14.690
+then open again. My watch picked up both
+movements.
 
-00:08:12.346 --> 00:08:15.514
-at a time, and show the evidence for the
-answer.
+00:02:14.830 --> 00:02:17.843
+I could slide those peaks to match the
+video.
 
-00:08:17.270 --> 00:08:19.290
-The skydiver behind GlideTrace used to
+00:02:17.843 --> 00:02:21.190
+But how would I know if the timing was
+right?
 
-00:08:19.290 --> 00:08:21.310
-work on navigation for launch vehicles.
+00:02:21.330 --> 00:02:24.676
+GlideTrace lines up the watch and the flight
 
-00:08:21.700 --> 00:08:23.948
-One habit made the trip from aerospace
+00:02:24.676 --> 00:02:28.440
+recorder using motion in the aircraft and
+under canopy.
 
-00:08:23.948 --> 00:08:25.620
-engineering to the drop zone.
+00:02:28.580 --> 00:02:32.407
+I check that timing on two other parts of
+the recording.
 
-00:08:26.020 --> 00:08:27.863
-When two instruments disagree,
+00:02:32.407 --> 00:02:35.190
+The practice pull stays out of that
+calculation.
 
-00:08:27.863 --> 00:08:30.360
-look for an independent way to check them.
+00:02:35.330 --> 00:02:38.343
+Now my coach and I can line up all
+
+00:02:38.343 --> 00:02:41.690
+three attempts and compare the moment the
+wings open again.
+
+00:02:41.830 --> 00:02:44.760
+I used to work on navigation for launch
+vehicles.
+
+00:02:44.760 --> 00:02:47.690
+One thing I learned was to test the
+measurements.
+
+00:02:47.830 --> 00:02:54.190
+So I hid short stretches of good GPS data
+across thirty-five of my own jumps.
+
+00:02:54.330 --> 00:02:58.135
+Adding motion from the same recorder cut the
+
+00:02:58.135 --> 00:03:01.940
+error in estimated fall rate by thirty-seven
+percent.
+
+00:03:02.080 --> 00:03:05.495
+That tests the software. To test the
+teaching,
+
+00:03:05.495 --> 00:03:10.190
+I’d give two groups of students a jump
+they’ve never seen.
+
+00:03:10.330 --> 00:03:14.135
+Can the students who used GlideTrace find
+the moment that matters and
+
+00:03:14.135 --> 00:03:17.940
+explain it to their coach? That’s what I
+want to find out.
 </script>
 <script>
 (()=>{
@@ -730,7 +369,7 @@ function play(at=0){
    timer=setTimeout(()=>check(retry,begin),600);return
   }
   if(retry){fail();return}
-  v.src='../presentation.mp4#t='+at;
+  v.src='../pitch.mp4#t='+at;
   open();
   timer=setTimeout(()=>check(true,performance.now()),900);
  };
@@ -747,7 +386,10 @@ v.addEventListener('timeupdate',()=>{
 });
 v.addEventListener('playing',()=>{$('fallback').hidden=true;$('loading').hidden=true});
 v.addEventListener('error',fail);
-v.addEventListener('ended',()=>{clean();showCredits(true);start.focus({preventScroll:true})});
+v.addEventListener('ended',()=>{clean();showCredits(true);
+ document.querySelector('.subtitle').innerHTML='Which jump would you pick?<br>Try the comparison below.';
+ document.querySelector('.compare').focus({preventScroll:true})
+});
 cover.addEventListener('click',()=>play());
 showCredits(true)
 })();

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>GlideTrace · Which jump counts?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="mark.svg">
+<style>
+@font-face{font-family:M;src:url(manrope.woff2);font-weight:400 800;font-display:swap}@font-face{font-family:P;src:url(mono.woff2);font-display:swap}
+*{box-sizing:border-box}body{background:#f3f6f9;color:#102033;font:540 17px/1.5 M,system-ui;margin:0;letter-spacing:-.014em}
+main,header{width:min(1160px,92%);margin:auto}header,.row,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid #c9d5de}a{font-weight:740;color:#164baf;text-underline-offset:4px;font-size:16px}nav{gap:22px}
+.brand{font-weight:800;font-size:23px;letter-spacing:-.055em;text-decoration:none;color:#0c2033;gap:8px}
+h1{font-weight:800;letter-spacing:-.05em;font-size:clamp(32px,4.1vw,54px);line-height:1.08;margin:13px 0}
+p{margin:10px 0}small{font-size:14px}h2{margin:0;letter-spacing:-.032em;font-size:25px;line-height:1.25}
+.intro{padding:26px 0 15px}.intro p{font-size:18px;max-width:865px;color:#405266}
+.card{background:white;border:1px solid #d1dbe4;box-shadow:0 3px 15px #13366205;border-radius:16px;overflow:hidden}
+.tools{padding:21px 28px 18px}.choice{padding:4px;background:#eaf0f7;border-radius:11px;display:flex}
+button{font:750 15px M;color:#203f5f;cursor:pointer;background:none;border:none;padding:10px 17px;border-radius:8px}
+button[aria-pressed=true]{background:#164fae;color:white}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d67c15;outline-offset:3px}
+.body{display:grid;grid-template-columns:1fr 330px;align-items:center;border-top:1px solid #d6e1eb}
+#chart{height:278px;display:flex;align-items:stretch;padding:16px 2.8% 22px}
+#chart button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;gap:8px;font:15px P;width:0;padding:8px 0;color:#49617a;background:none}
+#chart button:hover,#chart button[aria-pressed=true]{background:#eff4fa;color:#102744}
+#chart button:focus-visible{z-index:1}
+#chart .stick{width:48%;max-width:28px;background:#d5e0ea;min-height:4px;border-radius:3px 3px 1px 1px}
+#chart .blue{background:#1856bd}#chart .orange{background:#bb4d18}
+#chart button[aria-pressed=true] b{color:#0a409d}
+#result{background:#0c2536;color:white;padding:25px 28px;align-self:stretch}
+#metric{font-weight:800;font-size:42px;letter-spacing:-.045em;line-height:1.13;margin:12px 0 9px;color:#8cebd2}
+#result small,.eyebrow{font:15px P;color:#b5cee2}.eyebrow{color:#31516e;font-size:14px;letter-spacing:.02em}
+#result p{font-size:16px;line-height:1.45}
+#label{color:#c8e0f2}
+.legend{margin:0 3% 19px;font-size:14px;color:#41566b}.legend b{color:#a74417}.legend strong{color:#1249a9}
+details{margin:18px 0 23px;padding:18px 22px;background:#e7edf2;border-radius:12px}summary{font-weight:750;cursor:pointer}details p{max-width:850px;font-size:16px}
+footer{padding:0 0 36px}footer nav{justify-content:flex-start}
+@media(max-width:890px){.body{grid-template-columns:1fr}#chart{height:239px}#result{padding:18px 22px}#metric{font-size:36px}#result p{max-width:50ch;margin:5px 0}#chart button{font-size:clamp(10px,2.4vw,14px)}}
+@media(max-width:620px){header{padding:14px 0}.brand{font-size:20px}nav{gap:11px}a{font-size:14px}.intro{padding:16px 0 8px}.intro p{font-size:16px}h2{font-size:20px}.tools{padding:16px 12px}.choice{width:100%;justify-content:space-between}button{font-size:13px;padding:10px 5px;flex-grow:1}
+#chart{padding:8px 3px;height:193px}#chart button{gap:6px;font-size:10px}#chart .stick{width:54%}.legend{font-size:12px;margin:0 12px 13px}
+#chart button .value{font-size:9px}#chart button[aria-pressed=false]:not(:first-child) .value{visibility:hidden}
+#result{padding:16px 18px}.eyebrow{font-size:12px}#label{font-size:14px}.brand img{width:26px}}
+</style></head>
+<body><header><a class="brand" href="index.html"><img src="mark.svg" width="31" height="31" alt="">GlideTrace</a><nav><a href="presentation/index.html">Presentation</a><a href="index.html">Replay a jump</a></nav></header>
+<main><section class="intro"><span class="eyebrow">SPEED SKYDIVING &nbsp; / &nbsp; JUMPS 186–198</span><h1>Did I hold my speed more consistently?</h1>
+<p>On jump 186, my biggest two-second drop in fall rate was <b>13.2 mph</b>. Try changing which later jumps count. How does that change the answer?</p></section>
+<section class="card" aria-label="Try a comparison">
+<div class="row tools"><h2>Largest drop in fall rate <small>· mph</small></h2>
+<div class="choice" role="group" aria-label="Choose a comparison"><button id="first">First match</button><button id="best">Smallest dip</button><button id="all">All 8 matches</button></div></div>
+<div class="body"><div><div id="chart" role="group" aria-label="Inspect any jump in order"></div>
+<div class="legend"><b>186 · Reference</b> &nbsp; <strong>Blue · Selected</strong> &nbsp; × &nbsp;Skipped &nbsp; · &nbsp; Select any jump to inspect it.</div></div>
+<div id="result" aria-live="polite" aria-atomic="true"><small id="label"></small><div id="metric"></div><p id="explain"></p></div></div>
+</section>
+<details><summary>Which jumps qualify, and how is a dip measured?</summary>
+<p>I replayed my archived jumps in order. The app saved the original measurement and used the first later jump that met the rules. I can look at a more flattering result here without changing that saved answer.</p>
+<p>I used two one-second averages of downward speed, two seconds apart. Both seconds have to fit between 12 and 25 seconds after exit. The chart shows the largest drop I found in that window. I also checked the best three-second average across the run. It’s possible to lose less speed simply by going slower.</p>
+<p>I matched speed runs with the same clothing, similar effort and a continuous recording. Exit heights had to be within 300 m. At 3,000 m above sea level, the difference in modeled wind vectors could be at most 5 m/s, with density within 5%. Known early transitions and limited efforts were excluded.</p>
+<p>One jumper, eight eligible jumps over two days. Leaving out any one match gives a median between 12.2 and 15.1 mph. This comparison can’t tell us what caused a change.</p><a href="lab.html#follow">Inspect the original traces and every exclusion →</a></details>
+<footer><nav><a href="index.html#exit">Compare two exits</a><a href="index.html#canopy">Try a canopy debrief</a><a href="index.html#proof">Check the measurements</a><a href="lab.html#presentation">Full walkthrough · 8:33</a></nav></footer></main>
+<script id="jumps" type="application/json">[{"number":186,"value":13.198,"score":207.912},{"number":187,"value":9.495,"score":208.069},{"number":188,"reason":"Different task"},{"number":189,"value":12.154,"score":191.759},{"number":190,"value":22.304,"score":203.79},{"number":191,"value":7.348,"score":216.008},{"number":192,"value":39.543,"score":209.33},{"number":193,"value":3.763,"score":195.215},{"number":194,"value":15.102,"score":196.402},{"number":195,"value":22.021,"score":203.791},{"number":196,"reason":"Different effort"},{"number":197,"reason":"Different task"},{"number":198,"reason":"GPS gap"}]</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('jumps').textContent), [base,...later]=data,eligible=later.filter(r=>!r.reason)
+const best=eligible.reduce((a,b)=>a.value<b.value?a:b),first=eligible[0]
+const median=xs=>{const a=xs.slice().sort((a,b)=>a-b),i=a.length>>1;return a.length%2?a[i]:(a[i]+a[i-1])/2}
+const mid=median(eligible.map(x=>x.value))
+let buttons=[]
+const choose=(r,mode='jump')=>{
+ const all=mode==='all'
+ for(const k of ['first','best','all'])$(k).setAttribute('aria-pressed',String(k===mode))
+ buttons.forEach((button,i)=>{
+  const n=data[i],chosen=all?i>0&&!n.reason:r===n
+  button.setAttribute('aria-pressed',String(chosen))
+  button.querySelector('.stick').className='stick'+(i===0?' orange':chosen&&!n.reason?' blue':'')
+ })
+ const reason={'Different task':'This was a different kind of jump.','Different effort':'I marked this as a different level of effort.','GPS gap':'The recording has a gap in the comparison window.'}
+ $('label').textContent=all?'MEDIAN · 8 OF 12 LATER JUMPS':'JUMP '+r.number+(r===base?' · REFERENCE':r.reason?' · SKIPPED':r===first?' · FIRST MATCH':r===best?' · SMALLEST DIP':' · MATCH')
+ $('metric').textContent=all?mid.toFixed(1)+' mph':r.reason?r.reason:r.value.toFixed(1)+' mph'
+ $('explain').textContent=all?'That’s close to the original 13.2 mph. The first improvement didn’t hold up across the eight comparable jumps.':r.reason?reason[r.reason]+' It stays in the log and out of the comparison.':r===base?'This was the starting point. My best three seconds averaged 207.91 mph. The test stays fixed as I add jumps.':r===first?'My dip shrank by 3.7 mph. My best three seconds barely changed, from 207.91 to 208.07 mph. Did the improvement last?':r===best?'A much smaller drop, but my best three seconds averaged only 195 mph. I held a slower speed.':`My best three seconds averaged ${r.score.toFixed(2)} mph. The dip was ${Math.abs(r.value-base.value).toFixed(1)} mph ${r.value<base.value?'smaller':'larger'} than on jump 186.`
+}
+buttons=data.map(r=>{
+ const el=document.createElement('button')
+ el.setAttribute('aria-label','Jump '+r.number+', '+(r.reason?'skipped, '+r.reason:r.value.toFixed(1)+' mph drop'))
+ el.innerHTML=`<span class="value">${r.reason?'×':r.value.toFixed(1)}</span><span class="stick" style="height:${r.reason?2:r.value*1.72}%"></span><b>${r.number}</b>`
+ el.onclick=()=>choose(r);$('chart').append(el);return el
+})
+$('first').onclick=()=>choose(first,'first');$('best').onclick=()=>choose(best,'best');$('all').onclick=()=>choose(null,'all');choose(first,'first')
+</script></body></html>

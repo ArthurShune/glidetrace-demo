@@ -1,0 +1,203 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:03.385
+These are two of my speed skydives. My best
+three seconds
+
+00:00:03.385 --> 00:00:06.690
+on each one averaged two hundred and eight
+miles an hour.
+
+00:00:06.830 --> 00:00:11.690
+If that’s all I wrote in my logbook, I’d
+miss what happened here.
+
+00:00:11.830 --> 00:00:14.574
+I lost less speed on the second jump.
+
+00:00:14.574 --> 00:00:18.690
+Was I getting more consistent, or was that
+just one good jump?
+
+00:00:18.830 --> 00:00:22.718
+I’m Arthur Shune. I’m an aerospace engineer
+and a skydiver.
+
+00:00:22.718 --> 00:00:25.440
+That question is why I built GlideTrace.
+
+00:00:25.580 --> 00:00:28.442
+Usually, I talk through a jump with my
+coach,
+
+00:00:28.442 --> 00:00:31.940
+then try to remember what to check on the
+next one.
+
+00:00:32.080 --> 00:00:34.753
+GlideTrace saves that question in my log.
+
+00:00:34.753 --> 00:00:38.190
+Every new jump gets checked against the same
+rules.
+
+00:00:38.330 --> 00:00:42.157
+Let me show you. I’m replaying two of my old
+jumps.
+
+00:00:42.157 --> 00:00:44.940
+I start with a folder from my FlySight.
+
+00:00:45.080 --> 00:00:52.190
+On jump one eighty-six, I want to know how
+much my fall rate dropped over two seconds.
+
+00:00:52.330 --> 00:00:56.010
+I save the largest drop between twelve and
+
+00:00:56.010 --> 00:00:59.690
+twenty-five seconds after exit. That’s my
+starting point.
+
+00:00:59.830 --> 00:01:03.411
+GlideTrace checks the next jump against the
+first.
+
+00:01:03.411 --> 00:01:07.440
+Same task, same clothing, similar exit
+height and weather.
+
+00:01:07.580 --> 00:01:11.135
+This one qualifies. My biggest dip went from
+thirteen
+
+00:01:11.135 --> 00:01:14.690
+point two to nine point five miles an hour.
+
+00:01:14.830 --> 00:01:20.440
+That looks like progress. But what happens
+if I bring in the rest of my log?
+
+00:01:20.580 --> 00:01:24.260
+The next jump was a different task. Another
+had a gap
+
+00:01:24.260 --> 00:01:27.940
+in the data. I can see why each one was
+skipped.
+
+00:01:28.080 --> 00:01:31.760
+Eight jumps qualified. The median drop was
+thirteen point
+
+00:01:31.760 --> 00:01:35.440
+six miles an hour. Right back where I
+started.
+
+00:01:35.580 --> 00:01:38.635
+And look at my smallest dip. I was going
+slower.
+
+00:01:38.635 --> 00:01:41.690
+Picking that jump would have told a very
+different story.
+
+00:01:41.830 --> 00:01:45.566
+Now I can send my coach the few seconds I
+want to discuss,
+
+00:01:45.566 --> 00:01:48.440
+and keep the rest of my log on my laptop.
+
+00:01:48.580 --> 00:01:51.635
+That same recorder can answer a question
+almost
+
+00:01:51.635 --> 00:01:54.690
+every skydiver has. How consistent was my
+approach?
+
+00:01:54.830 --> 00:01:58.216
+My landings were about thirteen meters
+apart. But rewind both
+
+00:01:58.216 --> 00:02:01.940
+jumps to the same height, and the gap was
+forty-six meters.
+
+00:02:02.080 --> 00:02:07.440
+That changes what I’d ask in the debrief.
+Was there traffic? Did I change my plan?
+
+00:02:07.580 --> 00:02:11.322
+Here’s my first wingsuit jump. Watch my arms
+go back,
+
+00:02:11.322 --> 00:02:14.690
+then open again. My watch picked up both
+movements.
+
+00:02:14.830 --> 00:02:17.843
+I could slide those peaks to match the
+video.
+
+00:02:17.843 --> 00:02:21.190
+But how would I know if the timing was
+right?
+
+00:02:21.330 --> 00:02:24.676
+GlideTrace lines up the watch and the flight
+
+00:02:24.676 --> 00:02:28.440
+recorder using motion in the aircraft and
+under canopy.
+
+00:02:28.580 --> 00:02:32.407
+I check that timing on two other parts of
+the recording.
+
+00:02:32.407 --> 00:02:35.190
+The practice pull stays out of that
+calculation.
+
+00:02:35.330 --> 00:02:38.343
+Now my coach and I can line up all
+
+00:02:38.343 --> 00:02:41.690
+three attempts and compare the moment the
+wings open again.
+
+00:02:41.830 --> 00:02:44.760
+I used to work on navigation for launch
+vehicles.
+
+00:02:44.760 --> 00:02:47.690
+One thing I learned was to test the
+measurements.
+
+00:02:47.830 --> 00:02:54.190
+So I hid short stretches of good GPS data
+across thirty-five of my own jumps.
+
+00:02:54.330 --> 00:02:58.135
+Adding motion from the same recorder cut the
+
+00:02:58.135 --> 00:03:01.940
+error in estimated fall rate by thirty-seven
+percent.
+
+00:03:02.080 --> 00:03:05.495
+That tests the software. To test the
+teaching,
+
+00:03:05.495 --> 00:03:10.190
+I’d give two groups of students a jump
+they’ve never seen.
+
+00:03:10.330 --> 00:03:14.135
+Can the students who used GlideTrace find
+the moment that matters and
+
+00:03:14.135 --> 00:03:17.940
+explain it to their coach? That’s what I
+want to find out.
