@@ -2627,11 +2627,33 @@ function approachFrame(
         v.src=name+".mp4#t="+at;
         play();
       };
-      v.currentTime = at;
       v.scrollIntoView({ block: "center" });
-      play();
-      const begin=performance.now();
-      retry=setTimeout(()=>observe(false,begin),2000);
+      const seek=()=>{
+        if(token!==generation||v.paused)return;
+        v.currentTime=at;
+        const begin=performance.now();
+        retry=setTimeout(()=>observe(false,begin),2000);
+      };
+      if(at>0 && v.paused && v.currentTime===0){
+        // A seek on a fresh WebKit player can land on a frozen frame.
+        // Wait for the clock to advance two frames into the silent lead-in.
+        const prime=()=>{
+          const started=performance.now();
+          const waitForStart=()=>{
+            if(token!==generation||v.paused)return;
+            if(v.currentTime<=.056&&performance.now()-started<1200){
+              retry=setTimeout(waitForStart,20);
+            }else seek();
+          };
+          waitForStart();
+        };
+        v.play().then(prime).catch(e=>{if(token===generation&&e.name!=="AbortError")alternate(at)});
+      }else{
+        v.currentTime=at;
+        play();
+        const begin=performance.now();
+        retry=setTimeout(()=>observe(false,begin),2000);
+      }
     });
     stopFilm = () => {
       ++generation;
