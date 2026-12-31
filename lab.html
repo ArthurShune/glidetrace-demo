@@ -1,0 +1,2706 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#071d2a">
+  <meta name="description" content="Explore a real skydive. Read the difference between speed and direction, compare later flights, and look again under canopy.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self' blob: data:; font-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>GlideTrace · Flight debrief</title>
+  <link rel="icon" href="mark.svg">
+  <style>@font-face {
+  font-family: Manrope;
+  src: url(manrope.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url(mono.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --sky: #071c28;
+  --deep: #051823;
+  --teal: #66ead4;
+  --text: #f5f8f7;
+  --muted: #afc4cd;
+  --gold: #ffbc68;
+  --panel: #0d2938;
+  --rule: #284450;
+  --code: Plex, Consolas, monospace;
+  --measure: 1160px;
+  color-scheme: dark;
+  font-family: Manrope, Arial, sans-serif;
+  font-synthesis: none;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--sky);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+figure {
+  margin: 0;
+}
+body {
+  min-width: 302px;
+}
+button,
+a,
+input,
+summary {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+}
+button {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+button,
+a {
+  transition:
+    color 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+}
+a:hover {
+  color: var(--teal);
+}
+strong,
+b {
+  font-weight: 800;
+}
+main {
+  min-height: calc(100svh - 170px);
+  outline: none !important;
+}
+.wrap {
+  width: min(var(--measure), 88%);
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: -100px;
+  left: 15px;
+  padding: 10px;
+  background: white;
+  color: var(--deep);
+}
+.skip:focus {
+  top: 8px;
+}
+.bar {
+  position: relative;
+  z-index: 4;
+  background: #061c28;
+  border-bottom: 1px solid #1c3947;
+}
+.bar .wrap,
+.brand,
+.bar nav,
+.film-link,
+.next,
+.linehead,
+.playbar,
+.question,
+.subtle,
+.cta,
+footer .wrap,
+.key,
+.choices,
+.segmented {
+  display: flex;
+  align-items: center;
+}
+.bar .wrap {
+  height: 76px;
+  gap: 40px;
+}
+.brand {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1.05px;
+  gap: 10px;
+  line-height: 1;
+  color: white !important;
+}
+.brand img {
+  width: 33px;
+  height: 33px;
+}
+.bar .brand {
+  margin-right: auto;
+}
+.bar nav {
+  gap: clamp(15px, 2.4vw, 38px);
+  height: 100%;
+}
+.bar nav a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c2d0d4;
+}
+.bar nav a[aria-current="page"],
+.bar nav a:hover {
+  color: white;
+}
+.bar nav a[aria-current="page"]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.film-link {
+  gap: 9px;
+  font-weight: 750;
+  font-size: 14px;
+  line-height: 1;
+  border: 1px solid #54717d;
+  border-radius: 50px;
+  padding: 13px 20px;
+}
+.film-link svg {
+  color: var(--gold);
+}
+.film-link:hover {
+  background: #153140;
+  color: white;
+  border-color: #6a8c98;
+}
+#menu {
+  display: none;
+}
+.sky {
+  position: relative;
+  background-image:
+    linear-gradient(0deg, var(--sky) 0%, #071c2800 23%),
+    linear-gradient(90deg, #031b2ac9, #031b2a22 55%, #031b2a00 66%),
+    url(freefall.webp);
+  background-size: cover, cover, cover;
+  background-position:
+    center,
+    center,
+    center 37%;
+}
+.sky .wrap {
+  position: relative;
+  min-height: clamp(365px, 32.5vw, 534px);
+  display: grid;
+  align-items: center;
+}
+.intro {
+  padding: 44px 0 59px;
+  max-width: min(610px, 50%);
+}
+.cap,
+.eyeline,
+.mono,
+.keynums > small,
+.tag,
+.art-credit {
+  font-family: var(--code);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.065em;
+}
+.cap,
+.eyeline {
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+}
+.cap span {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.cap span:before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+}
+.cap span:after {
+  content: "";
+  display: inline-block;
+  height: 13px;
+  width: 1px;
+  margin-left: 6px;
+  background: #58717a;
+}
+.intro h1,
+h1,
+h2,
+h3 {
+  letter-spacing: -0.048em;
+  font-weight: 800;
+  line-height: 1.09;
+}
+em {
+  color: var(--gold);
+  font-style: normal;
+}
+.intro h1 {
+  font-size: clamp(60px, 6.32vw, 100px);
+  letter-spacing: -0.063em;
+  line-height: 1;
+}
+.intro > p:last-child {
+  font-size: clamp(16px, 1.34vw, 20px);
+  font-weight: 500;
+  color: #e2eef1;
+  max-width: 460px;
+  line-height: 1.55;
+  margin: 24px 0 0;
+  letter-spacing: -0.008em;
+}
+.art-credit {
+  position: absolute;
+  bottom: 28px;
+  right: 0;
+  color: #dfebeeaa;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+.solve {
+  padding: 0 0 57px;
+}
+.question {
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+.question h2 {
+  font-size: clamp(28px, 2.85vw, 43px);
+}
+.eyeline {
+  font-size: 11px;
+  margin: 0 0 8px;
+  letter-spacing: 0.13em;
+}
+.subtle {
+  color: var(--teal);
+  font-size: 14px;
+  line-height: 1.35;
+  gap: 9px;
+  font-weight: 750;
+  display: inline-flex;
+  min-height: 44px;
+}
+.subtle:hover {
+  color: #d0fffa;
+}
+.question .subtle {
+  align-self: end;
+  flex: none;
+}
+.case-picks,
+.twins,
+.halves,
+.motion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.case-pick {
+  display: flex;
+  gap: clamp(12px, 1.5vw, 22px);
+  position: relative;
+  padding: clamp(19px, 1.9vw, 28px);
+  align-items: center;
+  text-align: left;
+  border-radius: 15px;
+  border: 1px solid #345869;
+  background: linear-gradient(120deg, #102e3d, #0d2937);
+}
+.case-pick:hover,
+.pick:hover {
+  border-color: var(--teal);
+  background: #123946;
+  box-shadow: 0 0 0 2px #55daca33;
+}
+.circle {
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--teal);
+  background: #18444c;
+  border: 1px solid #428177;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  flex: none;
+  font-size: 21px;
+}
+.keynums {
+  display: grid;
+  gap: 8px;
+}
+.keynums > small {
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #b8ced7;
+}
+.keynums strong {
+  font-size: clamp(22px, 2.2vw, 35px);
+  line-height: 1.15;
+  letter-spacing: -0.026em;
+  white-space: nowrap;
+}
+.keynums strong i {
+  font-style: normal;
+  font-size: 0.87em;
+  color: #94b1bb;
+  font-weight: 600;
+}
+.keynums strong small {
+  font-size: 13px;
+  color: #d2e4ea;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.go {
+  display: grid;
+  place-items: center;
+  color: #cee7e9;
+}
+.spark {
+  width: clamp(70px, 8.2vw, 124px);
+  margin-left: auto;
+}
+.caption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.solve > .caption {
+  text-align: center;
+  margin: 16px 0 0;
+}
+.below {
+  border-top: 1px solid var(--rule);
+  padding: 50px 0 65px;
+}
+.below p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: #c2d5da;
+  max-width: 68ch;
+  margin: 19px 0;
+}
+.jump-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.jump-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--teal);
+  font-weight: 700;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 30px 0 38px;
+  background: var(--deep);
+  color: #afc4cd;
+  font-size: 13px;
+}
+footer .wrap {
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+footer i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 99px;
+  vertical-align: middle;
+  margin: 0 5px;
+  background: var(--teal);
+}
+footer a {
+  margin-right: 18px;
+}
+.chapter {
+  padding: clamp(35px, 4vw, 65px) 0 48px;
+}
+.chapter h1 {
+  font-size: clamp(42px, 4.7vw, 72px);
+  max-width: 22ch;
+  text-wrap: balance;
+  letter-spacing: -0.054em;
+}
+.chapter h1 + *,
+.chapter .deck {
+  margin-top: 18px;
+}
+.deck {
+  font-size: clamp(17px, 1.45vw, 21px);
+  color: #c4d8df;
+  max-width: 71ch;
+  line-height: 1.56;
+  margin-bottom: 27px;
+}
+.deck strong {
+  color: white;
+}
+h2 {
+  font-size: clamp(27px, 2.45vw, 38px);
+}
+h3 {
+  font-size: clamp(19px, 1.6vw, 25px);
+}
+.motion h3 {
+  font-size: 19px;
+}
+.linehead,
+.next {
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.playbar {
+  gap: 15px;
+  min-height: 45px;
+  margin: 0 0 18px;
+}
+.playbar button {
+  background: var(--teal);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  justify-content: center;
+  color: #04222d;
+  font-weight: 800;
+  min-width: 115px;
+  font-size: 15px;
+}
+.playbar span {
+  color: var(--muted);
+  font-size: 13px;
+}
+input[type="range"] {
+  margin: 0;
+  accent-color: var(--teal);
+  min-width: 0;
+  flex: 1;
+  min-height: 35px;
+}
+.instrument,
+.slab,
+.runlog {
+  background: var(--panel);
+  border: 1px solid #2b4958;
+  border-radius: 16px;
+  padding: clamp(15px, 2vw, 27px);
+  min-width: 0;
+}
+.instrument-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.instrument-head .circle {
+  font-size: 17px;
+  width: 33px;
+  height: 33px;
+}
+.instrument-head h2 {
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: -0.035em;
+}
+.instrument-head small {
+  color: #c0d1da;
+  margin-left: auto;
+  letter-spacing: 0;
+}
+.viz {
+  display: grid;
+  grid-template-columns: 37% 62%;
+  align-items: end;
+  gap: 1%;
+  margin: 20px 0 10px;
+}
+.key {
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: #d7e9ed;
+  font-weight: 600;
+}
+.key i {
+  border-top: 3px solid var(--teal);
+  width: 14px;
+  height: 0;
+  display: inline-block;
+  margin-left: 5px;
+}
+.key i.gold {
+  border-color: var(--gold);
+}
+.key i.dashed {
+  border-style: dashed;
+  border-width: 2px 0 0;
+}
+.key i.white {
+  width: 7px;
+  height: 7px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+}
+.trackline {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.trackline output {
+  font: 500 13px var(--code);
+  color: var(--gold);
+  min-width: 63px;
+}
+.stats {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #365363;
+}
+.stats > div {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.stats b {
+  font-size: clamp(21px, 2vw, 28px);
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+.stats > div > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.stats small,
+.readout small {
+  font-size: 0.52em;
+  color: #b4cdd3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.stats > div:last-child b {
+  color: var(--teal);
+}
+.insight p,
+.explain p,
+.inside p,
+.copy p,
+.decision p,
+.about p,
+.runlog p {
+  color: #c4d7df;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.insight p {
+  padding: 15px 5px 0;
+}
+.insight strong,
+.copy b,
+.copy strong,
+.runlog strong {
+  color: white;
+}
+.next {
+  padding: 25px 0 28px;
+  margin: 18px 0 32px;
+  border-block: 1px solid var(--rule);
+}
+.next:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+.cta {
+  font-weight: 800;
+  background: var(--gold);
+  color: #0b2331;
+  display: inline-flex;
+  padding: 15px 23px;
+  border-radius: 9px;
+  gap: 20px;
+}
+.cta:hover {
+  color: #071b25;
+  background: #ffcf8d;
+  box-shadow: 0 3px 20px #e2a65317;
+}
+.back {
+  color: #c3d5dc;
+  font-weight: 650;
+  font-size: 15px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.explain {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin: 20px 0 36px;
+}
+.splitband {
+  margin: 9px 0 18px;
+}
+.splitband .lbl {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #bbd4de;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.splitband .lbl div:last-child {
+  text-align: right;
+}
+.lbl strong {
+  color: var(--teal);
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.lbl div + div strong {
+  color: var(--gold);
+}
+.barline {
+  height: 13px;
+  background: var(--gold);
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.barline i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-right: 3px solid var(--sky);
+}
+.evidence-toggle,
+.segmented {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.evidence-toggle button,
+.segmented button {
+  border: 1px solid #466573;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.evidence-toggle button:hover,
+.segmented button:hover {
+  border-color: var(--teal);
+}
+.evidence-toggle button[aria-pressed="true"],
+.segmented button[aria-pressed="true"] {
+  background: #17444d;
+  color: #9ff8e8;
+  border-color: #58cabd;
+}
+.overhead {
+  display: grid;
+  grid-template-columns: 20% 20% 1fr;
+  align-items: center;
+  gap: 32px;
+}
+.overhead p,
+#sensor-evidence > p {
+  margin-top: 8px;
+  color: #c7dfe4;
+}
+.motion {
+  margin: 22px 0;
+  gap: 36px;
+}
+.motion section {
+  min-width: 0;
+}
+.columns {
+  display: flex;
+  gap: 5px;
+  margin: 14px 0;
+  align-items: end;
+}
+.columns > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.columns strong {
+  color: white;
+  font-size: 13px;
+}
+.columns i {
+  display: block;
+  margin: 5px auto;
+  width: 80%;
+  border-radius: 5px 5px 0 0;
+  background: var(--teal);
+}
+.motion section + section i {
+  background: var(--gold);
+}
+.note {
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+.note summary {
+  font-weight: 700;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  gap: 20px;
+  list-style: none;
+  justify-content: space-between;
+}
+.note summary::-webkit-details-marker {
+  display: none;
+}
+.note summary:after {
+  content: "+";
+  font: 500 22px var(--code);
+  color: var(--teal);
+}
+.note[open] summary:after {
+  content: "−";
+}
+.inside {
+  padding-bottom: 24px;
+}
+.inside p + p,
+.copy p + p,
+.about p + p {
+  margin-top: 15px;
+}
+.inside p {
+  max-width: 86ch;
+}
+.inside a {
+  text-decoration: underline;
+}
+
+.halves {
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(24px, 4vw, 68px);
+  margin-top: 30px;
+  align-items: center;
+}
+.halves > * {
+  min-width: 0;
+}
+.halves .playbar {
+  margin-bottom: 10px;
+}
+.decision h2,
+.copy h2 {
+  font-size: clamp(26px, 2.25vw, 33px);
+  margin: 13px 0 18px;
+  line-height: 1.2;
+  letter-spacing: -0.043em;
+}
+.decision .cta,
+.decision .splitband {
+  margin: 22px 0 14px;
+}
+.choices {
+  flex-direction: column;
+  gap: 13px;
+  margin: 22px 0 12px;
+  align-items: stretch;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 68px;
+  padding: 13px 20px;
+  background: var(--panel);
+  border: 1px solid #375c6a;
+  border-radius: 10px;
+}
+.pick svg {
+  margin-left: auto;
+  color: var(--teal);
+}
+.halves + .caption {
+  margin-top: 16px;
+}
+.halves .segmented {
+  margin: 15px 0;
+  justify-content: center;
+}
+.heights button {
+  flex: 1;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.tag {
+  display: inline-flex;
+  color: var(--teal);
+  font-size: 11px;
+  line-height: 1.3;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #153d48;
+  text-transform: uppercase;
+}
+.copy .stats {
+  margin-bottom: 18px;
+}
+.copy .stats b {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.runlog {
+  margin: 30px 0 0;
+}
+.runlog .linehead + p {
+  margin-top: 18px;
+}
+.copy .caption,
+.runlog .caption {
+  font-size: 13px;
+}
+.stripchart {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: end;
+  margin: 30px 0 16px;
+}
+.stick {
+  flex: 1;
+  display: grid;
+  text-align: center;
+  font: 500 13px var(--code);
+  gap: 8px;
+}
+.stick b {
+  color: var(--teal);
+  font-weight: 500;
+}
+.stick span {
+  color: #c4dae3;
+}
+.stick.base b {
+  color: var(--gold);
+}
+.stick div {
+  background: var(--teal);
+  width: 60%;
+  margin: 0 auto;
+  border-radius: 4px 4px 0 0;
+}
+.stick.base div {
+  background: var(--gold);
+}
+.stick.miss div {
+  background: #56717c;
+}
+.tablewrap {
+  overflow: auto;
+  margin: 10px 0 22px;
+}
+table {
+  text-align: right;
+  font: 500 14px var(--code);
+  border-collapse: collapse;
+  width: 100%;
+  color: #d8e6ed;
+}
+th,
+td {
+  padding: 11px;
+  border-bottom: 1px solid var(--rule);
+}
+th {
+  font:
+    700 14px Manrope,
+    sans-serif;
+  color: #c0d6dc;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+.readout {
+  font-size: clamp(56px, 5.5vw, 85px);
+  letter-spacing: -0.065em;
+  color: var(--teal);
+  font-weight: 800;
+  line-height: 1.1;
+}
+#range-label {
+  margin: 9px 0 24px;
+}
+#landing-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+#hidden-plot {
+  margin: 14px 0;
+}
+#unhide {
+  display: flex;
+  margin: 18px auto 0;
+  min-height: 44px;
+}
+.evidence-list {
+  margin: 26px 0 15px;
+}
+.about {
+  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 24px;
+}
+.about .brand {
+  margin: 5px 0 30px;
+}
+.about h2 {
+  margin: 0 0 15px;
+}
+.about .subtle {
+  margin-top: 24px;
+}
+.movie {
+  width: 100%;
+  max-width: 1080px;
+  margin: 30px auto 0;
+}
+.movie video {
+  display: block;
+  background: #000;
+  border-radius: 15px;
+  aspect-ratio: 16/9;
+  width: 100%;
+  max-height: 70svh;
+  object-fit: contain;
+}
+@media (min-width: 1800px) {
+  .sky {
+    background-size:
+      100% 100%,
+      100% 100%,
+      min(100%, 1900px) auto;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .sky .wrap {
+    min-height: 615px;
+  }
+}
+@media (max-width: 1100px) {
+  .wrap {
+    width: 91%;
+  }
+  .bar .wrap {
+    gap: 24px;
+  }
+  .case-pick {
+    gap: 16px;
+  }
+  .keynums > small {
+    font-size: 11px;
+  }
+  .keynums > small span {
+    display: none;
+  }
+  .keynums small {
+    font-size: 12px;
+  }
+  .instrument-head small {
+    display: none;
+  }
+  .viz {
+    grid-template-columns: 36% 63%;
+  }
+  .halves {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .segmented.heights button {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+}
+@media (max-width: 860px) {
+  .bar .wrap {
+    height: 65px;
+    gap: 20px;
+  }
+  .bar nav {
+    display: none;
+  }
+  .bar nav.open {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--deep);
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 12px 20px #04172044;
+    border-block: 1px solid var(--rule);
+    padding: 3px 6px;
+  }
+  .bar nav a {
+    min-height: 50px;
+    font-size: 14px;
+  }
+  #menu {
+    display: inline-flex;
+    padding: 12px 2px;
+    align-items: center;
+  }
+  .sky .wrap {
+    min-height: 365px;
+  }
+  .intro {
+    max-width: 56%;
+  }
+  .intro h1 {
+    font-size: clamp(48px, 7vw, 64px);
+  }
+  .intro > p:last-child {
+    font-size: 16px;
+    max-width: 32ch;
+  }
+  .case-pick {
+    gap: 10px;
+    padding: 18px;
+  }
+  .case-pick .circle {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+  .keynums strong small {
+    display: block;
+    line-height: 1;
+    margin-top: 6px;
+  }
+  .halves,
+  .explain {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .halves > * {
+    max-width: 680px;
+    width: 100%;
+    margin: auto;
+  }
+  .halves .decision {
+    padding-top: 12px;
+  }
+  .twins,
+  .motion {
+    gap: 13px;
+  }
+  .twins .viz {
+    grid-template-columns: 1fr;
+  }
+  .twins .viz [data-arrow] {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+  .stats b {
+    font-size: 20px;
+  }
+  .stripchart {
+    gap: 3px;
+  }
+  .stick {
+    font-size: 11px;
+  }
+  .motion {
+    grid-template-columns: 1fr;
+  }
+  .overhead {
+    grid-template-columns: 1fr 1fr;
+  }
+  .overhead > div:last-child {
+    grid-column: 1/-1;
+  }
+  .caption {
+    font-size: 13px;
+  }
+}
+@media (max-width: 675px) {
+  .wrap {
+    width: 90%;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .bar .wrap {
+    gap: 15px;
+    height: 59px;
+  }
+  .film-link {
+    font-size: 12px;
+    padding: 11px 13px;
+    gap: 5px;
+  }
+  .film-link svg {
+    width: 11px;
+  }
+  .sky {
+    background-image:
+      linear-gradient(
+        0deg,
+        var(--sky) 0%,
+        #071c28ee 12%,
+        #071c28b8 28%,
+        #071c2800 53%
+      ),
+      linear-gradient(90deg, #061d2bdd 0%, #061d2b3b 49%, #061d2b00 68%),
+      url(freefall.webp);
+    background-repeat: no-repeat;
+    background-size:
+      cover,
+      cover,
+      auto 86%;
+    background-position:
+      center,
+      center,
+      79% 0;
+  }
+  .sky .wrap {
+    min-height: 0;
+  }
+  .intro {
+    max-width: 100%;
+    padding: 114px 0 26px;
+  }
+  .intro h1 {
+    font-size: clamp(41px, 9vw, 54px);
+    text-shadow: 0 1px 25px #16263077;
+  }
+  .intro > p:last-child {
+    font-size: 15px;
+    max-width: 42ch;
+    margin: 18px 0 0;
+    line-height: 1.5;
+  }
+  .cap {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    gap: 10px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .intro .cap {
+    position: absolute;
+    inset: 16px auto auto 0;
+    max-width: 53%;
+    color: #ebf2f1;
+  }
+  .intro .cap span {
+    width: 100%;
+  }
+  .intro .cap span:after {
+    display: none;
+  }
+  .art-credit {
+    bottom: auto;
+    top: 8px;
+    font-size: 8px;
+    color: #0a2932;
+  }
+  .question .eyeline {
+    display: none;
+  }
+  .question h2 {
+    font-size: clamp(21px, 5vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.037em;
+  }
+  .question {
+    margin: 0 0 10px;
+    gap: 6px;
+    align-items: center;
+  }
+  .question .subtle {
+    font-size: 12px;
+    min-height: 40px;
+    gap: 3px;
+    align-self: center;
+  }
+  .question svg {
+    width: 16px;
+  }
+  .case-picks {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .case-pick {
+    gap: 13px;
+    padding: 16px;
+  }
+  .keynums {
+    gap: 3px;
+  }
+  .keynums strong {
+    font-size: 22px;
+  }
+  .keynums strong small {
+    display: inline;
+    font-size: 11px;
+  }
+  .spark {
+    width: min(17vw, 100px);
+  }
+  .solve {
+    padding: 0 0 35px;
+  }
+  .solve > .caption {
+    text-align: left;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  .below {
+    padding: 30px 0;
+  }
+  .below p {
+    font-size: 16px;
+  }
+  .jump-links {
+    gap: 14px;
+  }
+  .chapter {
+    padding: 32px 0;
+  }
+  .chapter h1 {
+    font-size: clamp(32px, 8.5vw, 44px);
+  }
+  .deck {
+    font-size: 16px;
+    margin-bottom: 19px;
+  }
+  .twins {
+    grid-template-columns: 1fr;
+  }
+  .twins .viz,
+  .viz {
+    grid-template-columns: minmax(0, 35%) minmax(0, 64%);
+    margin-top: 8px;
+  }
+  .instrument-head h2 {
+    font-size: 17px;
+  }
+  .instrument-head .circle {
+    width: 30px;
+    height: 30px;
+  }
+  .viz .key {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .viz .key i {
+    width: 8px;
+    margin-left: 1px;
+  }
+  .stats {
+    padding-top: 7px;
+    margin-top: 6px;
+  }
+  .stats b {
+    font-size: 20px;
+  }
+  .stats > div > span {
+    font-size: 12px;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  .next {
+    gap: 12px;
+  }
+  .next .cta {
+    font-size: 15px;
+    justify-content: space-between;
+    width: 100%;
+    order: -1;
+  }
+  .next .back {
+    font-size: 14px;
+    min-height: 30px;
+  }
+  .insight p {
+    font-size: 15px;
+  }
+  .next {
+    margin-top: 16px;
+    padding: 17px 0;
+  }
+  .playbar span {
+    display: none;
+  }
+  .playbar button {
+    font-size: 14px;
+    min-width: 92px;
+    padding: 10px 12px;
+  }
+  .copy p,
+  .inside p,
+  .runlog p {
+    font-size: 15px;
+  }
+  .columns strong {
+    font-size: 11px;
+  }
+  .columns > div {
+    font-size: 11px;
+  }
+  .stripchart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 18px;
+  }
+  .heights {
+    gap: 4px;
+  }
+  .heights button {
+    padding: 12px 6px;
+  }
+  .note summary {
+    font-size: 16px;
+  }
+  td,
+  th {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+  #approaches .mono {
+    font-size: 10px;
+  }
+  .overhead {
+    gap: 15px;
+  }
+  footer a {
+    margin-right: 10px;
+  }
+}
+@media (max-width: 388px) {
+  .wrap {
+    width: 92%;
+  }
+  .intro h1 {
+    font-size: 38px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .bar .wrap {
+    gap: 11px;
+  }
+  .case-pick {
+    gap: 9px;
+    padding: 14px;
+  }
+  .spark {
+    width: 15vw;
+  }
+  .keynums strong {
+    font-size: 20px;
+  }
+  .stats b {
+    font-size: 17px;
+  }
+  .question h2 {
+    font-size: 19px;
+  }
+  .intro .cap {
+    top: 15px;
+  }
+  .intro {
+    padding-top: 117px;
+  }
+  .bar nav.open {
+    gap: 9px;
+  }
+  .bar nav a {
+    font-size: 12px;
+  }
+  .segmented.heights button {
+    padding: 9px 4px;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 675px) {
+  .sky {
+    background-size:
+      100% 100%,
+      100% 100%,
+      auto clamp(185px, 52vw, 244px);
+    background-position:
+      center,
+      center,
+      right top;
+    background-image:
+      linear-gradient(180deg, transparent 22%, #071c280a 34%, #071c28 60%),
+      linear-gradient(90deg, #061d2bd8 0%, #061d2b28 57%, transparent 85%),
+      url(freefall.webp);
+  }
+  .intro {
+    padding-top: clamp(120px, 32vw, 154px);
+  }
+  .intro > p:last-child {
+    margin-top: 13px;
+  }
+  .intro .cap {
+    max-width: 49%;
+  }
+  .art-credit {
+    color: #0e3543;
+  }
+}
+@media (min-width: 676px) and (max-height: 820px) {
+  .bar .wrap {
+    height: 64px;
+  }
+  .intro {
+    padding: 30px 0 48px;
+  }
+  .solve {
+    padding-bottom: 37px;
+  }
+  .sky .wrap {
+    min-height: clamp(310px, 29vw, 405px);
+  }
+  .intro h1 {
+    font-size: clamp(50px, 5.65vw, 78px);
+  }
+  .chapter {
+    padding-top: 35px;
+  }
+  .chapter h1 {
+    font-size: clamp(38px, 4.1vw, 55px);
+  }
+  .deck {
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+  .instrument {
+    padding: 17px;
+  }
+  .viz {
+    margin: 7px 0;
+  }
+  .intro > p:last-child {
+    font-size: 17px;
+  }
+  .stats {
+    margin-top: 5px;
+    padding-top: 6px;
+  }
+}
+.journal,
+.chapters,
+footer .wrap div {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.journal {
+  margin-block: 24px;
+}
+.chapters {
+  justify-content: center;
+  gap: 9px 12px;
+  margin: 16px 0;
+}
+.chapters button,
+.unsupported a {
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 9px 14px;
+}
+.chapters button:hover {
+  background: #1b414c;
+}
+.chapters small {
+  display: inline;
+  font-family: Plex, monospace;
+  color: var(--teal);
+  font-size: 12px;
+}
+.movie + .chapters + .caption {
+  text-align: center;
+}
+.movie video::cue {
+  font-size: 92%;
+  font-family: Arial, sans-serif;
+  background: rgba(4, 17, 26, 0.9);
+}
+.unsupported {
+  color: var(--gold);
+  line-height: 2.6;
+}
+@media (max-width: 540px) {
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chapters button {
+    text-align: left;
+  }
+}
+
+body:is([data-page="film"], [data-page="presentation"]) .chapter {
+  padding-top: 26px;
+}
+body:is([data-page="film"], [data-page="presentation"]) .chapter h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  max-width: none;
+}
+body:is([data-page="film"], [data-page="presentation"]) .chapter .cap {
+  margin-bottom: 8px;
+}
+body:is([data-page="film"], [data-page="presentation"]) .movie {
+  margin-top: 18px;
+  max-width: min(1080px, 115svh);
+}
+
+#read-along {
+  display: none;
+}
+@media (max-width: 650px) {
+  #read-along {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 5.3em;
+    border-left: 2px solid var(--teal);
+    padding: 0.4em 0.7em;
+    font-weight: 650;
+    font-size: 17px;
+    line-height: 1.38;
+    color: #f8fbfa;
+    background: #0e2c39;
+    border-radius: 0 0 12px 12px;
+  }
+  .movie video {
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .case-pick {
+    gap: 7px;
+    padding: 13px 11px;
+  }
+  .case-pick .go {
+    display: none;
+  }
+  .case-pick .spark {
+    flex-shrink: 1;
+    min-width: 26px;
+  }
+  .intro .cap {
+    font-size: 9px;
+    max-width: 145px;
+  }
+}
+
+.slab.export {
+  margin: 24px 0 30px;
+}
+.slab.export .journal {
+  margin: 14px 0 0;
+}
+.slab.export p {
+  max-width: 65ch;
+}
+.slab.export h2,
+.slab.export h3 {
+  margin-top: 0;
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the flight</a>
+  <header class="bar"><div class="wrap">
+    <a class="brand" href="index.html" aria-label="GlideTrace home"><img src="mark.svg" width="34" height="34" alt="">GlideTrace</a>
+    <nav aria-label="Flight review" id="nav">
+      <a href="#start">Freefall</a><a href="#follow">Next jump</a><a href="#canopy">Canopy</a><a href="#evidence">Evidence</a><a href="#about">About</a>
+    </nav>
+    <a class="film-link" href="#film"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2,1 13,7 2,13Z"/></svg> Watch film</a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M1 5H21M1 15H21" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div></header>
+  <main id="content" tabindex="-1"><noscript>Turn on JavaScript to play the examples, or <a href="review.html">read the full debrief</a>.</noscript></main>
+  <footer><div class="wrap"><span>GlideTrace <i></i> Post-flight self-coaching</span><div><a href="review.html">Text version</a> <a href="methods.html">Methods</a> <a href="evidence.pdf">Evidence sheet</a> <a href="#presentation">Presentation</a> <a href="#about">Project</a></div></div></footer>
+  <script id="measurements" type="application/json">{"cases":[{"start":9.4,"end":11.6,"gaps":[],"split":{"down":5.7221,"total":-0.0331,"speed":-0.0321,"direction":5.7542,"angle":8.9811},"air":{"down":5.7221,"total":6.4316,"speed":6.283,"direction":-0.5609,"angle":-0.951},"sensitivity":{"down":[4.239,5.7221],"total":[-2.1401,0.4014],"speed":[-2.0773,0.3894],"direction":[4.5341,6.5266],"angle":[6.9199,10.5789]},"samples":[[9.4,24.492,157.438,159.331,81.158,0,0.0,0.0],[9.6,28.188,157.017,159.527,79.823,0,-0.4,-2.3],[9.8,30.232,156.131,159.031,79.041,0,-0.8,-4.9],[10.0,30.855,155.626,158.655,78.786,0,-1.3,-7.6],[10.2,31.636,155.787,158.967,78.521,0,-1.9,-10.3],[10.4,35.315,155.163,159.131,77.178,0,-2.4,-13.2],[10.6,38.18,155.237,159.863,76.183,0,-3.1,-16.4],[10.8,40.969,154.738,160.069,75.17,0,-3.8,-19.8],[11.0,43.43,153.049,159.092,74.158,0,-4.7,-23.5],[11.2,45.603,152.499,159.171,73.351,0,-5.7,-27.3],[11.4,46.782,152.094,159.126,72.903,0,-6.8,-31.3],[11.6,48.779,151.716,159.365,72.177,0,-8.1,-35.3]]},{"start":22.6,"end":25.8,"gaps":[[22.6,23.4]],"split":{"down":55.9793,"total":50.2967,"speed":43.8067,"direction":12.1726,"angle":7.2685},"air":{"down":55.9793,"total":47.0734,"speed":41.9928,"direction":13.9866,"angle":9.3735},"sensitivity":{"down":[55.1159,55.9793],"total":[49.5935,50.4921],"speed":[43.1831,44.0017],"direction":[11.7986,12.1726],"angle":[7.0483,7.2685]},"samples":[[22.6,95.807,200.06,221.818,64.411,0,0.0,0.0],[23.4,92.155,176.443,199.059,62.422,1,-26.1,-21.7],[23.6,90.529,170.994,193.479,62.102,1,-32.7,-26.4],[23.8,89.678,165.676,188.39,61.574,1,-39.4,-30.9],[24.0,88.535,160.675,183.452,61.144,1,-46.1,-35.1],[24.2,87.992,156.823,179.822,60.704,1,-52.9,-39.1],[24.4,88.268,153.653,177.202,60.124,1,-59.8,-43.0],[24.6,88.906,151.156,175.364,59.537,1,-66.8,-46.8],[24.8,89.4,149.553,174.237,59.13,1,-73.8,-50.5],[25.0,90.569,147.879,173.41,58.514,1,-81.0,-54.2],[25.2,91.162,146.016,172.137,58.022,1,-88.1,-58.0],[25.4,91.957,144.81,171.54,57.584,1,-95.4,-61.9],[25.6,92.693,144.086,171.326,57.246,1,-102.6,-65.8],[25.8,93.06,144.081,171.521,57.142,1,-109.9,-69.8]]},{"start":15.8,"end":21.0,"gaps":[],"split":{"down":21.0339,"total":8.2377,"speed":7.6298,"direction":13.4041,"angle":10.2326},"air":{"down":21.0339,"total":9.0126,"speed":8.4296,"direction":12.6043,"angle":10.4072},"sensitivity":{"down":[20.0698,21.8638],"total":[6.9813,9.4958],"speed":[6.4785,8.7866],"direction":[12.8291,13.8369],"angle":[9.7062,10.688]},"samples":[[15.8,59.076,199.922,208.467,73.538,0,0.0,0.0],[16.0,60.692,200.752,209.725,73.179,0,-5.4,-0.1],[16.2,63.081,200.069,209.778,72.5,0,-10.9,-0.1],[16.4,65.987,198.575,209.252,71.618,0,-16.7,-0.3],[16.6,68.687,195.873,207.567,70.676,0,-22.8,-0.5],[16.8,71.115,192.938,205.627,69.767,0,-29.1,-0.9],[17.0,73.369,190.719,204.345,68.958,0,-35.5,-1.5],[17.2,75.355,189.272,203.721,68.291,0,-42.2,-2.2],[17.4,77.012,187.943,203.109,67.718,0,-49.0,-3.0],[17.6,78.32,187.33,203.043,67.311,0,-55.9,-3.7],[17.8,79.478,186.565,202.789,66.926,0,-62.9,-4.4],[18.0,80.515,185.089,201.843,66.491,0,-70.0,-4.9],[18.2,81.423,183.543,200.793,66.077,0,-77.3,-5.3],[18.4,81.693,181.845,199.353,65.808,0,-84.5,-5.4],[18.6,82.173,182.178,199.853,65.722,0,-91.9,-5.4],[18.8,81.95,183.122,200.623,65.891,0,-99.2,-5.3],[19.0,82.284,184.473,201.993,65.961,0,-106.6,-5.2],[19.2,82.248,185.746,203.141,66.116,0,-113.9,-5.1],[19.4,82.917,185.896,203.55,65.961,0,-121.3,-5.0],[19.6,83.778,184.887,202.983,65.623,0,-128.8,-5.0],[19.8,84.823,183.438,202.1,65.184,0,-136.3,-4.9],[20.0,86.054,181.523,200.888,64.636,0,-144.0,-4.8],[20.2,86.939,180.648,200.48,64.3,0,-151.7,-4.7],[20.4,87.831,180.588,200.814,64.063,0,-159.5,-4.5],[20.6,88.64,180.366,200.97,63.828,0,-167.4,-4.3],[20.8,89.709,179.711,200.857,63.472,0,-175.4,-4.2],[21.0,89.95,178.888,200.23,63.305,0,-183.5,-4.2]]}],"motion":{"helmet":[{"start":9.4,"bins":[[8,133.1],[9,72.0],[10,60.5],[11,42.9],[12,13.2]]},{"start":22.6,"bins":[[21,18.4],[22,64.0],[23,71.0],[24,37.4],[25,33.6],[26,12.2]]}],"wrist":[{"start":9.4,"bins":[[8,289.0],[9,224.0],[10,123.3],[11,119.0],[12,136.2]]},{"start":22.6,"bins":[[21,307.0],[22,241.4],[23,144.7],[24,138.9],[25,100.2],[26,109.0]]}]},"follow":{"values":[{"number":186,"value":13.198,"score":207.912,"range":[13.198,13.198]},{"number":187,"value":9.495,"score":208.069,"range":[3.506,9.689]},{"number":188,"reason":"Different task"},{"number":189,"value":12.154,"score":191.759,"range":[9.408,12.154]},{"number":190,"value":22.304,"score":203.79,"range":[20.79,22.304]},{"number":191,"value":7.348,"score":216.008,"range":[5.258,7.393]},{"number":192,"value":39.543,"score":209.33,"range":[39.543,39.543]},{"number":193,"value":3.763,"score":195.215,"range":[1.532,3.763]},{"number":194,"value":15.102,"score":196.402,"range":[15.102,15.102]},{"number":195,"value":22.021,"score":203.791,"range":[5.974,22.021]},{"number":196,"reason":"Different effort"},{"number":197,"reason":"Different task"},{"number":198,"reason":"GPS gap"}],"summary":{"n":8,"median":13.628,"minimum":3.763,"maximum":39.543,"days":2,"leave_one_out":[12.154,15.102]},"traces":[{"number":186,"points":[[12.0,170.67],[12.2,171.52],[12.4,174.02],[12.6,175.04],[12.8,176.69],[13.0,177.71],[13.2,178.89],[13.4,180.27],[13.6,182.33],[13.8,183.89],[14.0,185.95],[14.2,187.91],[14.4,189.63],[14.6,190.69],[14.8,191.43],[15.0,191.73],[15.2,190.73],[15.4,187.8],[15.6,184.78],[15.8,182.27],[16.0,179.95],[16.2,179.75],[16.4,178.87],[16.6,178.0],[16.8,177.32],[17.0,176.59],[17.2,177.02],[17.4,178.05],[17.6,179.49],[17.8,180.71],[18.0,181.35],[18.2,182.53],[18.4,183.9],[18.6,184.95],[18.8,186.48],[19.0,187.59],[19.2,188.67],[19.4,189.35],[19.6,190.84],[19.8,192.07],[20.0,192.87],[20.2,193.65],[20.4,194.16],[20.6,194.41],[20.8,196.39],[21.0,197.76],[21.2,199.38],[21.4,200.66],[21.6,202.47],[21.8,203.66],[22.0,204.33],[22.2,205.33],[22.4,206.94],[22.6,208.44],[22.8,208.55],[23.0,208.59],[23.2,208.74],[23.4,208.71],[23.6,208.21],[23.8,207.84],[24.0,207.65],[24.2,207.55],[24.4,208.49],[24.6,208.79],[24.8,208.02],[25.0,206.95]],"start":14.369},{"number":187,"points":[[12.0,189.94],[12.2,190.65],[12.4,190.26],[12.6,188.54],[12.8,187.08],[13.0,185.78],[13.2,184.77],[13.4,184.63],[13.6,186.31],[13.8,187.18],[14.0,188.93],[14.2,190.82],[14.4,192.14],[14.6,193.34],[14.8,194.23],[15.0,194.91],[15.2,196.08],[15.4,196.39],[15.6,197.69],[15.8,198.87],[16.0,200.15],[16.2,200.6],[16.4,200.87],[16.6,201.36],[16.8,202.51],[17.0,203.77],[17.2,204.08],[17.4,204.24],[17.6,204.53],[17.8,205.14],[18.0,205.7],[18.2,206.35],[18.4,207.96],[18.6,208.46],[18.8,208.47],[19.0,208.44],[19.2,208.32],[19.4,208.93],[19.6,210.15],[19.8,210.02],[20.0,210.55],[20.2,209.57],[20.4,207.57],[20.6,205.46],[20.8,204.98],[21.0,205.75],[21.2,206.11],[21.4,207.28],[21.6,207.75],[21.8,207.34],[22.0,206.25],[22.2,204.57],[22.4,204.2],[22.6,203.7],[22.8,203.17],[23.0,202.18],[23.2,201.21],[23.4,199.57],[23.6,198.49],[23.8,197.72],[24.0,197.42],[24.2,196.51],[24.4,194.75],[24.6,193.3],[24.8,192.91],[25.0,192.4]],"start":22.0}]},"landings":[{"a":{"track":[[329.4,9.5],[324.1,8.7],[319.0,7.4],[314.2,6.0],[309.8,4.6],[305.8,3.2],[302.1,1.9],[298.5,0.8],[295.1,-0.1],[291.8,-0.9],[288.5,-1.5],[285.2,-2.0],[281.9,-2.3],[278.6,-2.3],[275.1,-2.0],[271.7,-1.4],[268.2,-0.6],[264.7,0.4],[261.2,1.5],[257.7,2.5],[254.1,3.7],[250.7,4.8],[247.3,6.1],[243.8,7.4],[240.5,8.7],[237.1,9.9],[233.5,11.1],[230.0,12.0],[226.3,12.6],[222.4,13.0],[218.5,13.3],[214.4,13.4],[210.1,13.4],[205.7,13.5],[201.2,13.5],[196.5,13.8],[191.9,14.2],[187.2,14.9],[182.6,15.8],[178.0,16.8],[173.6,17.8],[169.2,18.9],[164.8,19.8],[160.4,20.6],[155.9,21.2],[151.5,21.7],[147.1,21.9],[142.7,22.2],[138.3,22.5],[134.0,22.8],[129.6,23.2],[125.2,23.7],[120.8,24.2],[116.4,24.5],[111.7,24.6],[107.0,24.5],[102.2,24.1],[97.4,23.7],[92.6,23.0],[87.9,22.3],[83.5,21.5],[79.2,20.8],[75.2,19.9],[71.4,19.0],[67.7,18.1],[64.2,17.1],[60.8,16.3],[57.4,15.7],[53.9,15.4],[50.3,15.3],[46.6,15.3],[42.7,15.3],[38.7,15.1],[34.7,14.6],[30.6,13.9],[26.6,13.1],[22.5,12.2],[18.5,11.3],[14.9,10.2],[11.6,9.0],[8.8,7.6],[6.7,6.5],[5.4,5.6],[4.5,4.8],[3.5,3.9],[2.2,2.9],[1.3,1.6],[0.4,0.5],[0.0,0.0]],"radius":9.4,"touch":[0.0,0.0],"gates":{"120":[321.1,8.0],"90":[254.4,3.6],"60":[194.8,14.0],"30":[100.6,24.0]}},"b":{"track":[[320.6,0.8],[315.3,1.2],[310.0,2.0],[304.8,2.7],[299.7,3.0],[294.9,2.6],[290.4,1.8],[286.2,0.8],[282.3,-0.2],[278.7,-1.1],[275.3,-1.7],[272.0,-2.1],[268.8,-2.3],[265.6,-2.3],[262.3,-2.2],[258.9,-2.1],[255.3,-1.8],[251.5,-1.6],[247.6,-1.3],[243.6,-0.9],[239.5,-0.4],[235.4,0.2],[231.2,0.7],[227.1,1.2],[222.8,1.5],[218.6,1.5],[214.3,1.2],[210.0,0.7],[205.7,0.0],[201.4,-0.7],[197.1,-1.5],[192.8,-2.2],[188.6,-2.8],[184.3,-3.4],[180.1,-3.8],[175.8,-4.1],[171.5,-4.4],[167.3,-4.5],[163.0,-4.4],[158.8,-4.2],[154.7,-3.9],[150.5,-3.7],[146.3,-3.6],[142.1,-3.5],[137.8,-3.5],[133.6,-3.4],[129.3,-3.2],[124.9,-2.9],[120.4,-2.6],[115.8,-2.3],[111.3,-1.9],[106.8,-1.6],[102.2,-1.4],[97.7,-1.3],[93.2,-1.3],[88.9,-1.3],[84.6,-1.4],[80.4,-1.5],[76.3,-1.6],[72.2,-1.8],[68.1,-1.9],[64.1,-2.0],[60.0,-2.2],[55.9,-2.3],[51.8,-2.3],[47.7,-2.2],[43.5,-2.1],[39.4,-1.8],[35.2,-1.3],[30.9,-0.7],[26.6,-0.0],[22.2,0.6],[17.7,1.3],[13.2,1.9],[8.8,2.3],[4.3,2.6],[0.2,2.9],[-3.5,3.0],[-6.7,3.1],[-9.4,3.2],[-11.8,3.4],[-12.6,3.5]],"radius":19.81,"touch":[-12.6,3.5],"gates":{"120":[318.8,0.8],"90":[230.9,0.7],"60":[152.8,-3.8],"30":[71.4,-1.8]}},"numbers":[180,181],"spacing":{"heights":{"120":7.5,"90":23.7,"65":45.2,"60":45.6,"55":45.8,"30":39.0},"touch":13.1,"touch_low":0,"touch_high":24.5,"height_low":25.2,"height_high":69.4,"diverged":false,"clear":true,"course_diff":17.4,"wind_diff":0.35}},{"a":{"track":[[180.6,11.7],[177.6,5.2],[174.5,-1.3],[171.2,-7.6],[167.9,-13.9],[164.5,-20.1],[161.2,-26.3],[157.9,-32.3],[154.5,-38.2],[151.1,-44.1],[147.6,-49.8],[143.9,-55.2],[140.1,-60.4],[136.1,-65.5],[131.9,-70.2],[127.4,-74.6],[122.8,-78.6],[117.9,-82.3],[112.8,-85.6],[107.6,-88.7],[102.2,-91.5],[96.7,-94.0],[91.1,-96.1],[85.5,-97.9],[79.8,-99.4],[74.1,-100.4],[68.5,-101.1],[63.0,-101.3],[57.6,-101.1],[52.5,-100.5],[47.6,-99.3],[42.9,-97.7],[38.4,-95.6],[34.3,-93.2],[30.3,-90.3],[26.6,-87.3],[23.2,-84.0],[19.9,-80.6],[16.8,-77.1],[14.0,-73.4],[11.2,-69.7],[8.6,-65.9],[6.2,-62.1],[4.0,-58.2],[2.0,-54.1],[0.5,-49.9],[-0.6,-45.6],[-1.2,-41.3],[-1.6,-36.8],[-1.6,-32.3],[-1.5,-27.8],[-1.3,-23.2],[-1.2,-18.6],[-1.0,-14.2],[-0.8,-10.4],[-0.6,-7.2],[-0.4,-4.6],[-0.2,-2.5],[-0.0,-0.7],[0.0,0.0]],"radius":17.08,"touch":[0.0,0.0],"gates":{"120":[178.6,7.2],"90":[126.9,-75.1],"60":[59.8,-101.3],"30":[11.3,-69.8]}},"b":{"track":[[50.3,-171.5],[45.6,-172.1],[40.9,-172.6],[36.2,-173.1],[31.5,-173.5],[26.8,-173.6],[22.1,-173.6],[17.4,-173.2],[12.8,-172.5],[8.3,-171.4],[4.1,-170.1],[-0.1,-168.5],[-4.2,-166.7],[-8.2,-165.0],[-12.2,-163.2],[-16.0,-161.3],[-19.7,-159.3],[-23.1,-157.0],[-26.2,-154.5],[-28.9,-151.8],[-31.3,-148.9],[-33.4,-145.7],[-35.2,-142.4],[-36.9,-139.0],[-38.3,-135.4],[-39.5,-131.7],[-40.7,-127.9],[-41.7,-123.9],[-42.7,-119.7],[-43.6,-115.5],[-44.2,-111.2],[-44.6,-106.8],[-44.8,-102.4],[-44.9,-97.9],[-45.0,-93.4],[-45.1,-89.0],[-45.4,-84.7],[-45.8,-80.6],[-46.3,-76.5],[-46.8,-72.5],[-47.0,-68.5],[-47.2,-64.5],[-47.1,-60.3],[-47.0,-56.2],[-46.9,-52.0],[-46.8,-47.7],[-46.7,-43.3],[-46.8,-39.0],[-47.0,-34.5],[-47.1,-30.1],[-47.1,-25.7],[-47.1,-21.2],[-47.1,-16.7],[-47.1,-12.1],[-47.2,-7.5],[-47.5,-2.8],[-47.9,1.9],[-48.5,6.6],[-49.0,11.3],[-49.6,15.5],[-50.0,19.2],[-50.2,22.2],[-50.3,24.7],[-50.3,26.8],[-50.5,28.4],[-50.8,30.0]],"radius":15.2,"touch":[-50.8,30.0],"gates":{"120":[45.5,-172.1],"90":[-16.2,-161.2],"60":[-44.4,-109.2],"30":[-46.8,-48.6]}},"numbers":[194,198],"spacing":{"heights":{"120":223.3,"90":167.0,"65":116.2,"60":104.4,"55":93.8,"30":61.8},"touch":59.0,"touch_low":49.9,"touch_high":74.0,"height_low":92.4,"height_high":118.2,"diverged":false,"clear":true,"course_diff":9.1,"wind_diff":1.72}}],"funnel":[27,27,52,25,2],"proof":{"rmse":[0.28924873557813485,0.2414904454120259,0.15688657137372078,0.2524608589093636,0.16030813963123347],"flights":27,"n":5544,"each":[[172,231,0.2563972309587022,0.2109187320819728,0.13097603319489762,0.21779640238832032,0.13652459822119903],[173,195,0.27796835966411565,0.2552604355882196,0.17134216033504346,0.272329178134934,0.1691421246890648],[174,207,0.2994013289835258,0.24712822313427807,0.11811470231282299,0.2676590731515407,0.1400107811855765],[175,243,0.2447978337809966,0.24652481074591365,0.1674675334532259,0.24442482692515305,0.16724902530344873],[176,252,0.20838760364564507,0.18277158341010855,0.14848925974314128,0.18850690889207197,0.1498688999165769],[177,222,0.2581514478848502,0.22425321474613982,0.14266270050096677,0.22662353486810416,0.15391113616114105],[178,225,0.2787788191380394,0.22997406314786142,0.13248228090091219,0.24165099007429985,0.13559542313250797],[179,48,0.4235540291686537,0.39836205429512866,0.3061498152293648,0.40312470454755017,0.3218824765372003],[180,219,0.23790741551318734,0.21027539384035807,0.13294392117822867,0.22018347407925168,0.13124341247407872],[181,219,0.2696443253892281,0.22294293985639388,0.13620931235671804,0.23388719620084816,0.1343885648540142],[182,162,0.2074069644919216,0.19470740635431036,0.127239553940188,0.199365230023365,0.12777935987298286],[183,207,0.26181159445360364,0.18755437852430504,0.1103434992658888,0.19266616827282246,0.11588602180293196],[184,150,0.3405604841042669,0.30298357851309277,0.2704893175452293,0.31452087040242305,0.26137576478451535],[185,174,0.28783009910062574,0.24687225639203814,0.16350256526266577,0.26191948530923087,0.16965656357214876],[186,222,0.3557373599395437,0.28748667336614575,0.2027446161819726,0.30200476312415275,0.20122263169405166],[187,207,0.3422121273371496,0.2834563259183542,0.14449062445200678,0.30470222772687616,0.15432812185773848],[188,285,0.2555777124579983,0.2701888784050354,0.22533478189196304,0.26279854422544946,0.22517345353556348],[189,234,0.33781625812286853,0.2845406196648124,0.17221627823636537,0.2999203566536461,0.18054639958268998],[190,225,0.3692515666106847,0.27921181521908833,0.15651057437750168,0.29814088137247513,0.1665438414743902],[191,210,0.32338921154370237,0.25726101007018504,0.14821513754422688,0.2762826922782592,0.14881488059733952],[192,207,0.31458746853986236,0.23512512971068134,0.12721211417835632,0.2517996156224556,0.1365058301382403],[193,189,0.3041705435717275,0.27115478195871806,0.18084378299179638,0.2893608262414549,0.18245703618156683],[194,189,0.3634296035267032,0.26078411128875756,0.13127409432014095,0.28063378781058707,0.13736170378995488],[195,186,0.3260124284358242,0.24608452617215068,0.14868730021946364,0.2682506106254913,0.16034732526979073],[196,180,0.27695149495093124,0.19189877440035277,0.12775013188373874,0.19850507563309472,0.12167027832755767],[197,276,0.14692051792366004,0.14759230004615412,0.09731555512592828,0.14285879064399754,0.10081507460875813],[198,180,0.2845997250037715,0.199818234590409,0.11561342391180543,0.20582457481873445,0.11644902763223179]],"demo":{"times":[14.8,15.0,15.2,15.4,15.6,15.8,16.0,16.2,16.4,16.6,16.8],"observed":[85.576,85.713,85.266,83.955,82.603,81.483,80.444,80.356,79.963,79.574,79.267],"pred":[[83.05525,82.15549999999999,81.25574999999999],[83.05050007912816,82.03547148055462,81.14180357312591],[82.76122791201277,81.59037414426831,80.7098501316517]]}}}</script>
+  <script id="subtitles" type="application/json">{"brief": "WEBVTT\n\n00:00:00.250 --> 00:00:04.750\nCould you spot a hand movement just by\nlooking at this flight path?\n\n00:00:05.200 --> 00:00:08.000\nWatch what happens in six seconds.\n\n00:00:08.300 --> 00:00:12.800\nThe arms go back. Then the wings open\nagain.\n\n00:00:13.150 --> 00:00:16.500\nThe watch picks up two bursts of\nmotion.\n\n00:00:16.900 --> 00:00:20.650\nThe course over the ground changes very\nlittle.\n\n00:00:21.150 --> 00:00:23.817\nGlideTrace brings those views together,\n\n00:00:23.817 --> 00:00:26.150\nso you can check what you remember.\n\n00:00:27.350 --> 00:00:31.400\nWhat would you ask after tumbling out\nof an airplane?\n\n00:00:31.850 --> 00:00:34.754\nFor this skydiver, the question was\nsimple.\n\n00:00:34.754 --> 00:00:36.800\nWould the next exit be quieter?\n\n00:00:37.250 --> 00:00:40.243\nHere's what happened on two consecutive\njumps.\n\n00:00:40.243 --> 00:00:43.300\nWatch the first five seconds of helmet\nmovement.\n\n00:00:43.850 --> 00:00:48.600\nTwo big bursts on the first jump. Much\nless rotation on the next.\n\n00:00:49.000 --> 00:00:51.870\nThe typical rate fell from a hundred\nand\n\n00:00:51.870 --> 00:00:54.600\nfifty degrees per second to sixty-five.\n\n00:00:55.100 --> 00:00:57.505\nTen seconds out, the jumper was falling\n\n00:00:57.505 --> 00:00:59.850\nabout twenty-five miles an hour faster.\n\n00:01:00.250 --> 00:01:04.400\nSo, was the rest of that dive more\nconsistent too?\n\n00:01:05.000 --> 00:01:07.959\nLook at the biggest dip in downward\nspeed.\n\n00:01:07.959 --> 00:01:10.850\nIt actually got larger on the second\njump.\n\n00:01:11.350 --> 00:01:16.500\nThat's a different moment to take to a\ncoach. And there's a catch.\n\n00:01:17.000 --> 00:01:20.037\nBoth jumps missed the wind limits for\nan\n\n00:01:20.037 --> 00:01:23.000\nearlier study. GlideTrace kept them\nout.\n\n00:01:23.500 --> 00:01:28.500\nYou can learn from a pair without\ncalling it proof of progress.\n\n00:01:29.000 --> 00:01:33.000\nNow put on a wingsuit. Here's the\npuzzle.\n\n00:01:33.400 --> 00:01:36.796\nNearly identical horizontal speeds\nthrough the air.\n\n00:01:36.796 --> 00:01:39.800\nThe same thousand meters of altitude to\nspend.\n\n00:01:40.250 --> 00:01:43.014\nWhy did one flight cover less ground?\n\n00:01:43.614 --> 00:01:47.264\nThe jumper was coming down faster. Two\nfewer seconds\n\n00:01:47.264 --> 00:01:50.914\nto travel, and about eighty meters less\nground track.\n\n00:01:51.314 --> 00:01:54.271\nOne recorder and a weather model give\nus that\n\n00:01:54.271 --> 00:01:57.164\ncomparison. Can we test the\nmeasurements too?\n\n00:01:57.614 --> 00:02:01.259\nWe hid good satellite readings on eight\nmore jumps.\n\n00:02:01.259 --> 00:02:04.414\nAdding motion reduced the error on all\neight.\n\n00:02:04.914 --> 00:02:08.346\nThat's the idea behind GlideTrace. Ask\none question\n\n00:02:08.346 --> 00:02:11.514\nat a time, and show the evidence for\nthe answer.\n\n", "presentation": "WEBVTT\n\n00:00:00.250 --> 00:00:04.750\nCould you spot a hand movement just by\nlooking at this flight path?\n\n00:00:05.200 --> 00:00:08.000\nWatch what happens in six seconds.\n\n00:00:08.300 --> 00:00:12.800\nThe arms go back. Then the wings open\nagain.\n\n00:00:13.150 --> 00:00:16.500\nThe watch picks up two bursts of\nmotion.\n\n00:00:16.900 --> 00:00:20.650\nThe course over the ground changes very\nlittle.\n\n00:00:21.150 --> 00:00:23.817\nGlideTrace brings those views together,\n\n00:00:23.817 --> 00:00:26.150\nso you can check what you remember.\n\n00:00:27.240 --> 00:00:30.200\nOne skydive. Two dips in downward\nspeed.\n\n00:00:30.600 --> 00:00:32.636\nWhich time did the jumper\n\n00:00:32.636 --> 00:00:34.750\nactually slow down overall?\n\n00:00:35.800 --> 00:00:38.500\nWatch the length of the first arrow.\n\n00:00:38.850 --> 00:00:42.700\nIt tips forward as horizontal speed\nnearly doubles.\n\n00:00:43.120 --> 00:00:45.580\nBut the total stays right around a\n\n00:00:45.580 --> 00:00:48.180\nhundred and fifty-nine miles an hour.\n\n00:00:50.720 --> 00:00:54.170\nThat arrow gets shorter, and the path\ngets shallower.\n\n00:00:54.670 --> 00:00:56.184\nTogether, they explain a\n\n00:00:56.184 --> 00:00:58.970\nfifty-six-mile-an-hour drop in downward\nspeed.\n\n00:00:59.270 --> 00:01:00.441\nSee that break?\n\n00:01:00.441 --> 00:01:03.370\nThree unreliable readings were left\nout.\n\n00:01:03.720 --> 00:01:05.931\nWe can compare the two ends without\n\n00:01:05.931 --> 00:01:08.020\nguessing what happened in between.\n\n00:01:10.300 --> 00:01:12.450\nLook at the two numbers side by side.\n\n00:01:12.820 --> 00:01:16.440\nTotal speed over the ground fell by\nabout fifty miles an hour.\n\n00:01:16.750 --> 00:01:18.982\nThat explains about forty-four of\n\n00:01:18.982 --> 00:01:21.280\nthe fifty-six lost on the way down.\n\n00:01:21.600 --> 00:01:24.470\nThe change in direction accounts for\nthe other twelve.\n\n00:01:24.900 --> 00:01:28.660\nWe're measuring the flight path. The\njumper's posture is still a mystery.\n\n00:01:29.700 --> 00:01:31.858\nNow it's your turn. On another jump,\n\n00:01:31.858 --> 00:01:33.900\ndownward speed drops by twenty-one.\n\n00:01:34.300 --> 00:01:37.550\nDoes most of that come from slowing\ndown, or changing direction?\n\n00:01:39.650 --> 00:01:43.500\nFollow the tip of the arrow. The answer\nis direction.\n\n00:01:45.570 --> 00:01:49.220\nSlide either endpoint a fraction of a\nsecond, and that answer holds up.\n\n00:01:50.320 --> 00:01:52.513\nHere's how that debrief starts,\n\n00:01:52.513 --> 00:01:54.500\nin the actual GlideTrace app.\n\n00:01:54.850 --> 00:01:56.961\nWe're replaying two archived\n\n00:01:56.961 --> 00:01:59.000\njumps in an empty local log.\n\n00:01:59.350 --> 00:02:01.343\nChoose a copied flight folder.\n\n00:02:01.343 --> 00:02:04.300\nThe app verifies the files and finds\nthe jump.\n\n00:02:04.650 --> 00:02:08.550\nFor this replay, we restore the\noriginal activity labels and weather.\n\n00:02:11.300 --> 00:02:15.100\nOpen self coaching. The app has picked\nout a change in speed.\n\n00:02:15.500 --> 00:02:19.050\nPlay those few seconds, or move through\nthem one sample at a time.\n\n00:02:19.550 --> 00:02:21.793\nOn this run, a loss of total speed\n\n00:02:21.793 --> 00:02:24.420\naccounts for a little over half the\ndrop.\n\n00:02:24.800 --> 00:02:28.535\nThat's a useful place to start a\nconversation with a coach.\n\n00:02:28.535 --> 00:02:30.900\nWhat would you check on the next jump?\n\n00:02:31.780 --> 00:02:35.600\nLet's ask whether the jumper held\ndownward speed more consistently.\n\n00:02:36.030 --> 00:02:39.600\nWe'll look from twelve to twenty-five\nseconds after exit,\n\n00:02:39.600 --> 00:02:41.200\nusing one-second averages.\n\n00:02:41.590 --> 00:02:43.377\nHow big was the largest dip\n\n00:02:43.377 --> 00:02:45.610\nbetween averages two seconds apart?\n\n00:02:46.030 --> 00:02:49.448\nSave that question, and the original\nmeasurement stays with it,\n\n00:02:49.448 --> 00:02:50.730\neven if the log changes.\n\n00:02:52.300 --> 00:02:56.200\nHere comes the next jump. Same task,\nsimilar conditions.\n\n00:02:56.620 --> 00:02:58.691\nGlideTrace picks the first eligible\n\n00:02:58.691 --> 00:03:01.050\nrecording and answers the saved\nquestion.\n\n00:03:01.450 --> 00:03:04.041\nThe biggest dip went from thirteen\npoint\n\n00:03:04.041 --> 00:03:06.380\ntwo to nine point five miles an hour.\n\n00:03:06.780 --> 00:03:09.177\nThe best three seconds barely changed.\n\n00:03:09.177 --> 00:03:12.250\nBoth runs were right around two hundred\nand eight.\n\n00:03:13.230 --> 00:03:15.356\nIt's tempting to stop right there.\n\n00:03:15.356 --> 00:03:17.300\nBut look at the rest of the log.\n\n00:03:17.650 --> 00:03:20.263\nThe next entry was a different task.\n\n00:03:20.263 --> 00:03:22.240\nA later recording has a gap.\n\n00:03:22.580 --> 00:03:24.836\nThe app keeps both in view and\n\n00:03:24.836 --> 00:03:27.020\nexplains why they don't count.\n\n00:03:27.330 --> 00:03:29.942\nEight later jumps met the comparison\nrules,\n\n00:03:29.942 --> 00:03:32.080\nincluding the ones with bigger dips.\n\n00:03:33.250 --> 00:03:35.537\nThe middle value across those eight\nruns\n\n00:03:35.537 --> 00:03:37.600\nwas thirteen point six miles an hour.\n\n00:03:37.990 --> 00:03:40.054\nThat's close to where we started,\n\n00:03:40.054 --> 00:03:42.300\neven with a personal best in the mix.\n\n00:03:42.690 --> 00:03:45.315\nThe same jumper, in the same clothes,\n\n00:03:45.315 --> 00:03:47.180\ngot very different results.\n\n00:03:47.530 --> 00:03:49.658\nWe found a better pair of numbers.\n\n00:03:49.658 --> 00:03:52.030\nWe haven't shown a lasting improvement.\n\n00:03:53.250 --> 00:03:55.491\nWhat if you never make a speed jump?\n\n00:03:55.491 --> 00:03:57.550\nTake a look at these two landings.\n\n00:03:57.800 --> 00:04:00.041\nSame day, similar final directions,\n\n00:04:00.041 --> 00:04:02.220\nsimilar winds in the weather model.\n\n00:04:02.570 --> 00:04:04.434\nThe estimated landing points\n\n00:04:04.434 --> 00:04:06.490\nare about thirteen meters apart.\n\n00:04:06.880 --> 00:04:09.254\nWere the approaches that close when the\n\n00:04:09.254 --> 00:04:11.450\njumper was about two hundred feet up?\n\n00:04:11.940 --> 00:04:15.360\nRewind both tracks to the same height\nabove the field.\n\n00:04:15.660 --> 00:04:16.985\nAt sixty meters up,\n\n00:04:16.985 --> 00:04:19.900\nthe paths were about forty-six meters\napart.\n\n00:04:20.800 --> 00:04:23.129\nEach trace stays in its original\n\n00:04:23.129 --> 00:04:25.600\nposition relative to the other one.\n\n00:04:26.000 --> 00:04:28.304\nIf we dragged the two landing points\ntogether,\n\n00:04:28.304 --> 00:04:31.050\nwe'd be changing the very thing we're\ntrying to measure.\n\n00:04:31.770 --> 00:04:34.446\nThose rings matter. Move the height a\nlittle,\n\n00:04:34.446 --> 00:04:36.250\nand vary the time of touchdown.\n\n00:04:36.520 --> 00:04:38.926\nAllow for the reported position error\ntoo.\n\n00:04:38.926 --> 00:04:40.660\nThe difference barely survives.\n\n00:04:41.070 --> 00:04:43.764\nOnly two of twenty-five comparable\npairs\n\n00:04:43.764 --> 00:04:46.130\nfrom the same day passed that check.\n\n00:04:46.490 --> 00:04:49.212\nA useful question for the debrief is\nwhether\n\n00:04:49.212 --> 00:04:51.510\nthe plan or the traffic was different.\n\n00:04:52.850 --> 00:04:54.786\nYou can ask all those questions with\n\n00:04:54.786 --> 00:04:56.880\none flight recorder. So why add a\nwatch?\n\n00:04:57.290 --> 00:04:59.045\nGo back to the second dip.\n\n00:04:59.045 --> 00:05:01.580\nThe jumper remembered feeling unsteady.\n\n00:05:02.010 --> 00:05:03.833\nThe flight path alone can't tell us\n\n00:05:03.833 --> 00:05:05.960\nwhether the wrist moved before the\nhelmet.\n\n00:05:06.420 --> 00:05:08.693\nTurn on motion. Each bar shows the\n\n00:05:08.693 --> 00:05:11.290\nfastest rotation recorded in one\nsecond.\n\n00:05:11.730 --> 00:05:13.749\nBoth sensors picked up movement nearby.\n\n00:05:13.749 --> 00:05:15.920\nBut these instruments have separate\nclocks.\n\n00:05:16.350 --> 00:05:19.145\nWhat if we simply line up the two\npeaks?\n\n00:05:19.145 --> 00:05:20.850\nThey'd look simultaneous.\n\n00:05:21.250 --> 00:05:23.381\nWe'd be using the answer we\n\n00:05:23.381 --> 00:05:25.740\nwant to test to set the clocks.\n\n00:05:26.200 --> 00:05:28.578\nThat's why we check the timing\nindependently.\n\n00:05:28.578 --> 00:05:30.800\nHere, the wrist timing is only\napproximate.\n\n00:05:31.800 --> 00:05:33.704\nOn the ground, the devices can\n\n00:05:33.704 --> 00:05:35.730\nrecord a shared pattern of turns.\n\n00:05:36.110 --> 00:05:38.777\nUse markers before and after the\nsession,\n\n00:05:38.777 --> 00:05:41.000\nand hold some back to test the fit.\n\n00:05:41.460 --> 00:05:43.703\nNeither of the two recorded watch\n\n00:05:43.703 --> 00:05:45.880\njumps had that independent check.\n\n00:05:46.250 --> 00:05:47.816\nSo the order stays open.\n\n00:05:47.816 --> 00:05:51.200\nThat's something you can take to video,\nor to a coach.\n\n00:05:52.230 --> 00:05:54.406\nThere is one improvement we can measure\ntoday.\n\n00:05:54.406 --> 00:05:56.350\nHow well can we recover a missing\nreading?\n\n00:05:56.790 --> 00:05:59.145\nWe hid short blocks of good satellite\ndata\n\n00:05:59.145 --> 00:06:01.280\nacross twenty-seven jumps by one pilot.\n\n00:06:01.640 --> 00:06:03.518\nThen we asked two models to\n\n00:06:03.518 --> 00:06:06.000\nestimate the missing downward speeds.\n\n00:06:06.350 --> 00:06:07.922\nOne used the flight track.\n\n00:06:07.922 --> 00:06:10.600\nThe other added motion from the same\nrecorder.\n\n00:06:11.020 --> 00:06:12.501\nPut the hidden points back.\n\n00:06:12.501 --> 00:06:15.040\nNow we can measure how far each\nestimate missed.\n\n00:06:15.460 --> 00:06:17.927\nWith motion, the combined error fell by\nabout\n\n00:06:17.927 --> 00:06:20.180\nthirty-five percent across the\nrecordings.\n\n00:06:20.610 --> 00:06:24.450\nWe matched the model settings and still\nsaw a similar benefit.\n\n00:06:24.830 --> 00:06:26.989\nThat's a test against hidden readings.\n\n00:06:26.989 --> 00:06:30.090\nWe never use estimates to fill gaps in\na practice score.\n\n00:06:31.350 --> 00:06:35.400\nWhat would you ask after tumbling out\nof an airplane?\n\n00:06:35.850 --> 00:06:38.754\nFor this skydiver, the question was\nsimple.\n\n00:06:38.754 --> 00:06:40.800\nWould the next exit be quieter?\n\n00:06:41.250 --> 00:06:44.243\nHere's what happened on two consecutive\njumps.\n\n00:06:44.243 --> 00:06:47.300\nWatch the first five seconds of helmet\nmovement.\n\n00:06:47.850 --> 00:06:52.600\nTwo big bursts on the first jump. Much\nless rotation on the next.\n\n00:06:53.000 --> 00:06:55.870\nThe typical rate fell from a hundred\nand\n\n00:06:55.870 --> 00:06:58.600\nfifty degrees per second to sixty-five.\n\n00:06:59.100 --> 00:07:01.505\nTen seconds out, the jumper was falling\n\n00:07:01.505 --> 00:07:03.850\nabout twenty-five miles an hour faster.\n\n00:07:04.250 --> 00:07:08.400\nSo, was the rest of that dive more\nconsistent too?\n\n00:07:09.000 --> 00:07:11.959\nLook at the biggest dip in downward\nspeed.\n\n00:07:11.959 --> 00:07:14.850\nIt actually got larger on the second\njump.\n\n00:07:15.350 --> 00:07:20.500\nThat's a different moment to take to a\ncoach. And there's a catch.\n\n00:07:21.000 --> 00:07:24.037\nBoth jumps missed the wind limits for\nan\n\n00:07:24.037 --> 00:07:27.000\nearlier study. GlideTrace kept them\nout.\n\n00:07:27.500 --> 00:07:32.500\nYou can learn from a pair without\ncalling it proof of progress.\n\n00:07:33.000 --> 00:07:37.000\nNow put on a wingsuit. Here's the\npuzzle.\n\n00:07:37.400 --> 00:07:40.796\nNearly identical horizontal speeds\nthrough the air.\n\n00:07:40.796 --> 00:07:43.800\nThe same thousand meters of altitude to\nspend.\n\n00:07:44.250 --> 00:07:47.014\nWhy did one flight cover less ground?\n\n00:07:47.614 --> 00:07:51.264\nThe jumper was coming down faster. Two\nfewer seconds\n\n00:07:51.264 --> 00:07:54.914\nto travel, and about eighty meters less\nground track.\n\n00:07:55.314 --> 00:07:58.271\nOne recorder and a weather model give\nus that\n\n00:07:58.271 --> 00:08:01.164\ncomparison. Can we test the\nmeasurements too?\n\n00:08:01.614 --> 00:08:05.259\nWe hid good satellite readings on eight\nmore jumps.\n\n00:08:05.259 --> 00:08:08.414\nAdding motion reduced the error on all\neight.\n\n00:08:08.914 --> 00:08:12.346\nThat's the idea behind GlideTrace. Ask\none question\n\n00:08:12.346 --> 00:08:15.514\nat a time, and show the evidence for\nthe answer.\n\n00:08:17.270 --> 00:08:19.290\nThe skydiver behind GlideTrace used to\n\n00:08:19.290 --> 00:08:21.310\nwork on navigation for launch vehicles.\n\n00:08:21.700 --> 00:08:23.948\nOne habit made the trip from aerospace\n\n00:08:23.948 --> 00:08:25.620\nengineering to the drop zone.\n\n00:08:26.020 --> 00:08:27.863\nWhen two instruments disagree,\n\n00:08:27.863 --> 00:08:30.360\nlook for an independent way to check\nthem.\n\n00:08:30.840 --> 00:08:33.241\nThe result is a personal project built\naround\n\n00:08:33.241 --> 00:08:35.590\nwhat one recorder can tell you after\nlanding.\n\n00:08:36.020 --> 00:08:38.013\nThe working prototype runs locally.\n\n00:08:38.013 --> 00:08:39.950\nYou can keep your full log private,\n\n00:08:40.290 --> 00:08:42.570\nand share a few seconds of the\n\n00:08:42.570 --> 00:08:44.850\njump with someone who can help.\n\n00:08:45.130 --> 00:08:46.789\nTry the two clips yourself.\n\n00:08:46.789 --> 00:08:49.040\nSee if you can explain the difference.\n\n00:08:49.550 --> 00:08:51.687\nThen think about your own last jump.\n\n00:08:51.687 --> 00:08:54.170\nWhat's one question worth carrying\nforward?\n\n"}</script>
+  <script>// Shared SVGs for private review, redacted standalone cases and film frames.
+// Every distance, projection and time comes from the selected recording.
+const artFmt = (x, k = 1) => Number(x).toFixed(k);
+const aqua = "#5be3cd",
+  amber = "#ffbd68",
+  ivory = "#f1f9f8";
+const line = (x, y, u, v, color, width = 1, dash = "") =>
+  `<path d="M${x} ${y}L${u} ${v}" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linecap="round"/>`;
+const dot = (x, y, r, color, more = "") =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" ${more}/>`;
+const label = (x, y, str, col = ivory, anchor = "start", sz = 12, extra = "") =>
+  `<text x="${x}" y="${y}" fill="${col}" text-anchor="${anchor}" font-size="${sz}" ${extra}>${str}</text>`;
+const path = (pts, col, w = 2, more = "") =>
+  pts.length
+    ? `<path d="M${pts.map((pt) => pt.map((n) => artFmt(n, 2)).join(" ")).join("L")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${more}/>`
+    : "";
+// Avoid publishing high-precision floating-point artifacts in pixel coordinates.
+const geometry = (parts) =>
+  parts
+    .join("")
+    .replace(
+      /\b(x|cx|y|cy|r|height|width)="(-?\d+\.\d{3,})"/g,
+      (_, k, v) => `${k}="${artFmt(v, 2)}"`,
+    );
+const frame = (w, h, name, els) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" font-family="inherit" style="display:block;width:100%;font-variant-numeric:tabular-nums">${geometry(els)}</svg>`;
+function vectorAt(e, t) {
+  // No interpolated arrows inside missing intervals.
+  if (e.gaps.some(([a, b]) => t > a + 1e-4 && t < b - 1e-4)) return null;
+  return e.samples.reduce((a, b) =>
+    Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a,
+  );
+}
+function arrowFrame(e, t, { maxSpeed = 250, tint = aqua } = {}) {
+  const a = e.samples[0],
+    b = vectorAt(e, t),
+    scale = 176 / maxSpeed,
+    x = 38,
+    y = 28;
+  const els = [];
+  const dim = "#91adb4";
+  for (let i = 50; i <= maxSpeed; i += 50) {
+    let d = i * scale;
+    els.push(
+      `<path d="M${x} ${y + d}a${d} ${d} 0 0 0 ${d} ${-d}" stroke="#c7eeff" opacity=".14" fill="none"/>`,
+    );
+    if (i % 100 === 0) els.push(label(x - 7, y + d + 4, i, dim, "end", 10));
+  }
+  els.push(
+    line(x, y, x + 180, y, "#66808b"),
+    line(x, y, x, y + 176, "#66808b"),
+    label(x, y - 10, "HORIZONTAL  →", dim, "start", 10),
+    label(x, y + 194, "↓  DOWN  ·  MPH", dim, "start", 10),
+  );
+  function arrow(p, color, w, ghost = false) {
+    const X = x + p[1] * scale,
+      Y = y + p[2] * scale,
+      theta = Math.atan2(Y - y, X - x);
+    if (!ghost) {
+      els.push(
+        line(x, Y, X, Y, tint, 1.2, "3 4"),
+        line(X, y, X, Y, tint, 1.2, "3 4"),
+      );
+      els.push(dot(X, y, 3, tint), dot(x, Y, 3, tint));
+    }
+    const point = (f) => [
+      X - 10 * Math.cos(theta + f),
+      Y - 10 * Math.sin(theta + f),
+    ];
+    els.push(
+      line(x, y, X, Y, color, w, ghost ? "4 5" : ""),
+      path([point(-0.5), [X, Y], point(0.5)], color, w),
+    );
+  }
+  arrow(a, amber, 2.4, true);
+  if (b) arrow(b, tint, 3.5);
+  els.push(dot(x, y, 4, ivory));
+  if (!b) els.push(label(130, 108, "GPS gap", ivory, "middle", 15));
+  return frame(
+    238,
+    230,
+    b
+      ? `Velocity diagram. ${artFmt(b[3])} mph total at ${artFmt(b[4])} degrees below horizontal.`
+      : "No fix inside GPS gap.",
+    els,
+  );
+}
+function traceFrame(
+  e,
+  t,
+  { showTotal = true, w = 410, h = 176, color = aqua } = {},
+) {
+  const set = e.samples,
+    min = e.start,
+    max = e.end,
+    els = [];
+  const vals = set.flatMap((p) => (showTotal ? [p[2], p[3]] : [p[2]]));
+  const lo = Math.floor((Math.min(...vals) - 1) / 5) * 5,
+    hi = Math.ceil((Math.max(...vals) + 1) / 5) * 5;
+  const X = (time) => 39 + ((time - min) / (max - min)) * (w - 59),
+    Y = (v) => 20 + ((hi - v) / (hi - lo)) * (h - 50);
+  for (const v of [hi, (hi + lo) / 2, lo]) {
+    els.push(
+      line(39, Y(v), w - 20, Y(v), "#33535d"),
+      label(30, Y(v) + 3, artFmt(v, v % 1 ? 1 : 0), "#b5c9cd", "end", 11),
+    );
+  }
+  for (const [a, b] of e.gaps) {
+    els.push(
+      `<rect x="${X(a)}" width="${X(b) - X(a)}" y="19" height="${h - 49}" fill="#f3c388" opacity=".09"/>`,
+    );
+    for (let k = X(a); k < X(b) - 4; k += 6)
+      els.push(line(k, 22, k + 4, 31, amber, 1));
+    if (X(b) - X(a) > 32)
+      els.push(label((X(a) + X(b)) / 2, 13, "GAP", amber, "middle", 10));
+  }
+  for (const k of showTotal ? [3, 2] : [2]) {
+    const c = k === 2 ? color : amber;
+    let last = null,
+      pts = [];
+    const flush = () => {
+      if (pts.length === 1) els.push(dot(...pts[0], 3, c));
+      else els.push(path(pts, c, 2.5, k === 3 ? 'stroke-dasharray="6 4"' : ""));
+      pts = [];
+    };
+    for (const p of set) {
+      if (last != null && p[5] !== last) flush();
+      pts.push([X(p[0]), Y(p[k])]);
+      last = p[5];
+    }
+    flush();
+    if (t != null) {
+      const b = vectorAt(e, t);
+      if (b)
+        els.push(
+          dot(X(b[0]), Y(b[k]), 4, c, 'stroke="#092632" stroke-width="1.5"'),
+        );
+    }
+  }
+  if (t != null) els.push(line(X(t), 20, X(t), h - 30, ivory, 1, "2 4"));
+  els.push(
+    label(X(min), h - 9, "+" + artFmt(min) + " s", "#cccfd1", "start", 11),
+    label(X(max), h - 9, "+" + artFmt(max) + " s", "#cccfd1", "end", 11),
+  );
+  return frame(
+    w,
+    h,
+    showTotal
+      ? "Downward and total speeds in mph after exit"
+      : "Downward speed in mph after exit",
+    els,
+  );
+}
+function approachFrame(
+  a,
+  b,
+  gate = 60,
+  { w = 480, h = 320, endsOnly = false } = {},
+) {
+  const flights = b ? [a, b] : [a],
+    c = [aqua, amber],
+    els = [],
+    all = flights.flatMap((p) => p.track);
+  const xs = all.map((p) => p[0]),
+    ys = all.map((p) => p[1]),
+    margin = 32;
+  const x0 = Math.min(...xs),
+    x1 = Math.max(...xs),
+    y0 = Math.min(...ys),
+    y1 = Math.max(...ys);
+  const rad = Math.max(...flights.map((p) => p.radius));
+  const scale = Math.min(
+    (w - margin * 2) / (x1 - x0 + 2 * rad),
+    (h - margin * 2) / (y1 - y0 + 2 * rad),
+  );
+  const X = (x) => w / 2 + (x - (x0 + x1) / 2) * scale,
+    Y = (y) => h / 2 - (y - (y0 + y1) / 2) * scale;
+  const grid =
+    [10, 20, 25, 50, 100, 200, 500, 1000].find((k) => k * scale > 35) || 1000;
+  for (let x = X(x0) % (scale * grid); x < w; x += scale * grid)
+    els.push(line(x, 0, x, h, "#254452", 0.75));
+  for (let y = Y(y1) % (scale * grid); y < h; y += scale * grid)
+    els.push(line(0, y, w, y, "#254452", 0.75));
+  for (const [i, p] of flights.entries()) {
+    const col = c[i],
+      x = X(p.touch[0]),
+      y = Y(p.touch[1]);
+    if (!endsOnly) {
+      els.push(
+        path(
+          p.track.map((v) => [X(v[0]), Y(v[1])]),
+          col,
+          2.6,
+          i ? 'stroke-dasharray="6 5"' : "",
+        ),
+      );
+      for (const key of [120, 90, 60, 30]) {
+        const q = p.gates[key];
+        if (!q) continue;
+        els.push(dot(X(q[0]), Y(q[1]), 2, col));
+      }
+    }
+    els.push(
+      dot(
+        x,
+        y,
+        p.radius * scale,
+        col,
+        `fill-opacity=".11" stroke="${col}" stroke-opacity=".45" stroke-dasharray="2 4"`,
+      ),
+    );
+    els.push(dot(x, y, 4.4, col, 'stroke="#0c2734" stroke-width="1.5"'));
+  }
+  if (!endsOnly && gate) {
+    const pts = flights.map((v) => [X(v.gates[gate][0]), Y(v.gates[gate][1])]);
+    if (b) els.push(line(...pts[0], ...pts[1], "#f7fbfa", 1.6, "3 3"));
+    for (const [i, v] of pts.entries()) {
+      els.push(
+        dot(...v, 6, c[i], 'stroke="#112936" stroke-width="2.5"'),
+        dot(...v, 10, "none", `stroke="${c[i]}" stroke-width="1"`),
+      );
+    }
+  }
+  els.push(
+    label(15, 21, "N ↑", "#c2d7db", "start", 12),
+    line(16, h - 15, 16 + grid * scale, h - 15, ivory, 2),
+    label(23 + grid * scale, h - 11, grid + " m", ivory, "start", 12),
+  );
+  return frame(
+    w,
+    h,
+    "Overhead view on a shared local grid. Dotted circles show endpoint uncertainty.",
+    els,
+  );
+}
+
+;
+(() => {
+  "use strict";
+  const byId = (id) => document.getElementById(id);
+  const model = JSON.parse(byId("measurements").textContent),
+    [A, B, C] = model.cases;
+  const root = byId("content");
+  const fmt = (n, d = 1) => Number(n).toFixed(d);
+  const int = (n) => Math.round(n);
+  const arrow =
+    '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 10H17M10 3L17 10L10 17"/></svg>';
+  const playIcon =
+    '<svg viewBox="0 0 16 16" fill="currentColor" width="14" height="16" aria-hidden="true"><path d="M2 1L15 8L2 15Z"/></svg>';
+  const route = (href, lbl) =>
+    `<a class="cta" href="#${href}">${lbl} ${arrow}</a>`;
+  const m = (v, u) => `<span class="num">${v}</span> <small>${u}</small>`;
+  const kicker = (tag, body) =>
+    `<p class="cap"><span>${tag}</span> ${body}</p>`;
+  const attr = (v) => (v ? 'aria-pressed="true"' : 'aria-pressed="false"');
+  const note = (title, body, open = false) =>
+    `<details ${open ? "open" : ""} class="note"><summary>${title}</summary><div class="inside">${body}</div></details>`;
+  const resultLink = (href, label, back = "start", text = "Start over") =>
+    `<div class="next"><a href="#${back}" class="back">← ${text}</a>${route(href, label)}</div>`;
+  const controls = (els, cls) =>
+    `<div class="choices ${cls || ""}">${els.join("")}</div>`;
+  const choice = (id, label, extra = "") =>
+    `<button class="pick" data-pick="${id}">${extra}<span>${label}</span>${arrow}</button>`;
+  const bindAll = (query, run) =>
+    root
+      .querySelectorAll(query)
+      .forEach((el) => el.addEventListener("click", () => run(el)));
+  let guess,
+    secondGuess,
+    landGuess,
+    animate = 0,
+    stopPlayer = null,
+    stopFilm = null;
+  const startBody = () => `
+  <section class="sky"><div class="wrap">
+    <div class="intro">
+      ${kicker("JUMP 198", "FLYSIGHT 2 &nbsp;/&nbsp; SPEED RUN")}
+      <h1>Where did the<br><em>speed go?</em></h1>
+      <p>A speed run felt unsteady. In both clips, downward speed dropped. In just one, the jumper slowed down overall.</p>
+    </div>
+    <span class="art-credit">Cover illustration</span>
+  </div></section>
+  <section class="wrap solve">
+    <div class="question"><div><p class="eyeline">Try the debrief</p><h2>Which dip cost total speed?</h2></div>
+    <a class="subtle" href="#reveal" data-pick="skip">Show me ${arrow}</a></div>
+    <div class="case-picks">${[A, B]
+      .map((e, i) => {
+        const a = e.samples[0],
+          b = e.samples.at(-1);
+        return `<button data-pick="${i}" class="case-pick">
+      <span class="circle">${i ? "B" : "A"}</span>
+      <span class="keynums"><small>+${fmt(e.start)} – ${fmt(e.end)} s <span>after exit</span></small>
+      <strong>${int(a[2])} <i>→</i> ${int(b[2])} <small>mph down</small></strong></span>
+      <span class="spark">${spark(e)}</span><span class="go">${arrow}</span>
+      </button>`;
+      })
+      .join("")}</div>
+    <p class="caption">One real flight · Each line shows downward speed on its own scale. The break in B is a GPS gap.</p>
+  </section>
+  <section class="wrap below"><h2>One recorder can start a conversation.</h2><p>GlideTrace turns a jump log into short, testable questions. Review a few seconds, see what the instruments support, then check the next comparable jump.</p><div class="jump-links"><a href="#follow">Follow a question ${arrow}</a><a href="#canopy">Compare landings ${arrow}</a><a href="#evidence">Check the measurements ${arrow}</a></div></section>`;
+
+  function spark(e) {
+    const ys = e.samples.map((x) => x[2]),
+      max = Math.max(...ys),
+      min = Math.min(...ys);
+    const P = (p) => [
+      5 + (113 * (p[0] - e.start)) / (e.end - e.start),
+      5 + (32 * (max - p[2])) / (max - min),
+    ];
+    const first = e.samples[0],
+      last = e.samples.at(-1);
+    const segs = [...new Set(e.samples.map((p) => p[5]))];
+    return frame(124, 43, "Downward speed, measured samples", [
+      ...e.gaps.map(
+        ([a, b]) =>
+          `<rect x="4" y="2" height="38" width="${(113 * (b - a)) / (e.end - e.start)}" fill="#f7bb69" opacity=".08"/>`,
+      ),
+      ...segs.map((s) =>
+        path(e.samples.filter((p) => p[5] === s).map(P), aqua, 2.5),
+      ),
+      dot(...P(first), 3.5, aqua),
+      dot(...P(last), 3.5, aqua),
+    ]);
+  }
+  function start() {
+    root.innerHTML = startBody();
+    bindAll("[data-pick]", (el) => {
+      guess = el.dataset.pick;
+      location.hash = "reveal";
+    });
+  }
+  const stats = (arr) =>
+    `<div class="stats">${arr.map(([l, val, u]) => `<div><span>${l}</span><b>${m(val, u)}</b></div>`).join("")}</div>`;
+  const vectorKey = `<div class="key"><i class="gold dashed"></i>Start <i></i>Selected fix</div>`;
+  const chartKey = `<div class="key"><i></i>Down <i class="gold dashed"></i>Total · mph</div>`;
+  function player(e, id, letter, headline) {
+    return `<section class="instrument" id="instrument-${id}">
+    <div class="instrument-head"><span class="circle">${letter}</span><h2>${headline}</h2><small class="mono">+${fmt(e.start)}–${fmt(e.end)} s</small></div>
+    <div class="viz"><div><div data-arrow></div>${vectorKey}</div>
+    <div><div data-trace></div>${chartKey}</div></div>
+    <div class="trackline"><input data-time type="range" aria-label="Review moment ${letter} in seconds" min="${e.start}" max="${e.end}" step=".2" value="${e.end}"><output data-read></output></div>
+    <div data-stats></div></section>`;
+  }
+
+  function activatePlayers(sets) {
+    const master = byId("play"),
+      live = byId("progress");
+    let cursor = 1;
+    function draw(i, t) {
+      const [e, id] = sets[i],
+        el = byId("instrument-" + id),
+        p = vectorAt(e, t);
+      el.querySelector("[data-arrow]").innerHTML = arrowFrame(e, t);
+      el.querySelector("[data-trace]").innerHTML = traceFrame(e, t, {
+        w: 300,
+        h: 166,
+      });
+      el.querySelector("[data-time]").value = t;
+      el.querySelector("[data-read]").textContent = p
+        ? "+" + fmt(p[0]) + " s"
+        : "GPS gap";
+      el.querySelector("[data-stats]").innerHTML = stats(
+        ["Down", "Horizontal", "Total"].map((l, j) => [
+          l,
+          p ? fmt(p[[2, 1, 3][j]]) : "—",
+          "mph",
+        ]),
+      );
+    }
+    function update(x) {
+      cursor = x;
+      live.value = x * 100;
+      sets.forEach(([e], i) => draw(i, e.start + x * (e.end - e.start)));
+    }
+    function pause() {
+      cancelAnimationFrame(animate);
+      animate = 0;
+      master.innerHTML = playIcon + " Replay";
+    }
+    stopPlayer = pause;
+    master.onclick = () => {
+      if (animate) return pause();
+      const initial = cursor >= 1 ? 0 : cursor;
+      master.textContent = "Ⅱ  Pause";
+      const now = performance.now();
+      const step = () => {
+        const x = Math.min(1, initial + (performance.now() - now) / 5900);
+        update(x);
+        if (x < 1) animate = requestAnimationFrame(step);
+        else pause();
+      };
+      step();
+    };
+    live.oninput = () => {
+      pause();
+      update(live.value / 100);
+    };
+    sets.forEach(([e, id], i) => {
+      const s = byId("instrument-" + id).querySelector("[data-time]");
+      s.oninput = () => {
+        pause();
+        update((+s.value - e.start) / (e.end - e.start));
+      };
+    });
+    update(1);
+  }
+  function playbar(two = true) {
+    return `<div class="playbar"><button id="play">${playIcon} Replay</button><input id="progress" type="range" min="0" max="100" step=".1" value="100" aria-label="Replay progress"><span>${two ? "Same arrow scale · Matched progress" : "Measured fixes · Slowed replay"}</span></div>`;
+  }
+  function splitBand(e) {
+    const d = e.split,
+      p = (100 * d.speed) / d.down;
+    return `<div class="splitband">
+    <div class="lbl"><div><strong>${fmt(d.speed)} mph</strong><br>From slowing overall</div><div><strong>${fmt(d.direction)} mph</strong><br>From changing direction</div></div>
+    <div class="barline"><i style="width:${p}%"></i></div></div>`;
+  }
+  function overhead(e) {
+    const p = e.samples,
+      last = p.at(-1),
+      xs = p.map((v) => v[6]),
+      ys = p.map((v) => v[7]);
+    const scale =
+      116 /
+      Math.max(
+        Math.max(...xs) - Math.min(...xs),
+        Math.max(...ys) - Math.min(...ys),
+        1,
+      );
+    const xy = (v) => [
+      110 + (v[6] - (Math.max(...xs) + Math.min(...xs)) / 2) * scale,
+      85 - (v[7] - (Math.max(...ys) + Math.min(...ys)) / 2) * scale,
+    ];
+    const result = [];
+    for (let x = 10; x < 220; x += 25)
+      result.push(line(x, 12, x, 165, "#274d58", 0.6));
+    for (let y = 10; y < 170; y += 25)
+      result.push(line(10, y, 210, y, "#274d58", 0.6));
+    for (const seg of new Set(p.map((v) => v[5])))
+      result.push(path(p.filter((v) => v[5] === seg).map(xy), aqua));
+    result.push(
+      dot(...xy(p[0]), 4, amber),
+      dot(...xy(last), 4, aqua),
+      label(10, 24, "N ↑"),
+    );
+    const u = scale * 10 > 58 ? 5 : 10;
+    result.push(
+      line(5, 155, 5 + u * scale, 155, ivory, 2),
+      label(5, 146, u + " m"),
+    );
+    return frame(220, 174, "Ground positions from above", result);
+  }
+  function instruments() {
+    return `<p>A helmet-mounted FlySight and a Garmin watch both recorded rotation near dip B. The watch clock was approximate. These signals cannot settle which moved first, what the torso did or what caused the change in speed.</p>
+ <div class="motion">${["helmet", "wrist"]
+   .map((name, i) => {
+     const w = model.motion[name][1],
+       max = Math.max(...w.bins.map((v) => v[1]));
+     return `<section><div class="linehead"><h3>${i ? "Wrist" : "Helmet"}</h3><span class="tag">${i ? "Approximate clock" : "GPS clock"}</span></div><div class="columns">${w.bins.map(([t, v]) => `<div><strong>${int(v)}°/s</strong><i style="height:${(51 * v) / max}px"></i>+${t} s</div>`).join("")}</div></section>`;
+   })
+   .join("")}</div>
+ <p class="caption">Highest measured rotation in each one-second interval. Independent scales. These are local sensor motions. No heart rate or raw wearable file is included.</p>`;
+  }
+
+  function reveal() {
+    const reaction =
+      guess === "0"
+        ? "You picked A. Watch the length of the arrow."
+        : guess === "1"
+          ? "You picked B. The numbers agree."
+          : "Watch the length of the arrow.";
+    root.innerHTML = `<article class="wrap chapter">
+    ${kicker("JUMP 198", "FREEFALL  /  THE REVEAL")}
+    <h1>Only <em>B</em> lost total speed.</h1>
+    <p class="deck">${reaction} In A the arrow turned. In B it turned <strong>and got shorter.</strong> Arrow length shows the jumper’s total speed relative to the ground.</p>
+    ${playbar()}
+    <div class="twins">${player(A, "a", "A", "Nearly constant speed")}${player(B, "b", "B", "50.3 mph slower")}</div>
+    <div class="twins insight">
+     <p><strong>Dip A</strong> · Horizontal speed nearly doubled, from 24.5 to 48.8 mph. Total speed stayed near 159 mph.</p>
+     <p><strong>Dip B</strong> · Downward speed fell 56 mph. Missing fixes between +22.6 and +23.4 s leave a hole. We can compare the endpoints.</p>
+    </div>
+    ${resultLink("challenge", "Try a different jump")}
+    <h2>Where did those 56 mph go?</h2>
+    <div class="explain">${splitBand(B)}<p>The charts use different vertical ranges. Slowing accounted for most of the drop in downward speed. The rest came from a shallower trajectory. These measurements alone can’t identify a body position.</p></div>
+    <div class="evidence-toggle"><button id="gps" aria-pressed="true">Flight only</button><button id="devices" aria-pressed="false">Add motion data</button></div>
+    <div id="sensor-evidence" class="slab" aria-live="polite"></div>
+    ${note("How can a 50.3 mph slowdown contribute 43.8 mph?", `<p>Total speed combines horizontal and downward motion. Only part of the total points down. To separate the two effects, GlideTrace multiplies the change in speed by the average fraction pointing down. It multiplies the change in that fraction by the average speed. Before rounding, they add exactly to the change in downward speed.</p><p>At the two measured endpoints the flight path went from 64.4° to 57.1° below horizontal. With the endpoints shifted by one accepted sample where possible, total speed still fell 49.6–50.5 mph.</p>`)}
+    ${note("Does wind change the answer?", `<p>These arrows show speed over the ground. Subtracting estimated horizontal wind from a weather forecast gives a different answer for A. Air-relative speed may have fallen about 6.4 mph there. The estimated drop in B is about 47.1 mph. Neither is a direct airspeed measurement. Local gusts and vertical wind remain unknown.</p>`)}
+    ${note("Why is this jump unscored?", `<p>Three GPS fixes conflict with the pressure-based height check. The endpoints are usable but there is no continuous practice window. No estimated speed is substituted for a missing score.</p>`)}
+    <section class="slab export"><h3>Take both clips to a coach</h3><p>This is the portable review exported by GlideTrace. Step through the same readings offline and bring one question to the debrief. The file contains just the two clips and their measurements.</p><div class="journal"><a class="subtle" href="coach.html">Open coach review ${arrow}</a><a class="subtle" href="coach.html" download="GlideTrace-coach.html">Save offline HTML ↓</a></div></section>
+    ${resultLink("challenge", "Try a different jump")}
+  </article>`;
+    activatePlayers([
+      [A, "a"],
+      [B, "b"],
+    ]);
+    const change = (x) => {
+      byId("gps").setAttribute("aria-pressed", String(!x));
+      byId("devices").setAttribute("aria-pressed", String(x));
+      byId("sensor-evidence").innerHTML = x
+        ? instruments()
+        : `<div class="overhead"><div>${overhead(A)}</div><div>${overhead(B)}</div><div><h3>From above</h3><p>A and B show the accepted ground positions, each on its own scale. Gold marks the start and teal the end. The ground path cannot tell us which part of the body moved.</p></div></div>`;
+    };
+    byId("gps").onclick = () => change(false);
+    byId("devices").onclick = () => change(true);
+    change(false);
+  }
+  function challenge() {
+    root.innerHTML = `<article class="wrap chapter">
+   ${kicker("JUMP 194", "FREEFALL  /  TRY IT AGAIN")}
+   <h1>What mattered more this time?</h1>
+   <p class="deck">Downward speed fell <strong>21 mph</strong>. Watch how much the arrow turns and how much it shortens.</p>
+   <div class="halves"><div>${playbar(false)}${player(C, "c", "C", "A different jump")}</div>
+   <div id="decision" class="decision" aria-live="polite">
+     <h2>Pick the larger contribution.</h2>
+     ${controls([choice(0, "Slowing overall"), choice(1, "Changing direction")])}
+     <button class="subtle" data-pick="skip">Reveal the answer ${arrow}</button></div></div>
+   <p class="caption">Continuous GPS from +15.8 to +21.0 seconds after exit. Each slider steps through recorded motion.</p>
+   </article>`;
+    activatePlayers([[C, "c"]]);
+    bindAll("[data-pick]", (button) => {
+      secondGuess = button.dataset.pick;
+      byId("decision").innerHTML =
+        `<h2 tabindex="-1">${secondGuess === "1" ? "Exactly. " : ""}Direction mattered more.</h2>
+      ${splitBand(C)}
+      <p>The path flattened by 10.2°. Total speed fell by 8.2 mph. Changing either endpoint by one sample preserves that result.</p>
+      ${route("follow", "Follow a question to the next jump")}
+      <p><a class="back" href="#reveal">← Review A and B</a></p>`;
+      byId("decision").querySelector("h2").focus({ preventScroll: true });
+      if (byId("decision").getBoundingClientRect().bottom > innerHeight)
+        byId("decision").scrollIntoView({ block: "center" });
+    });
+  }
+  function continuityPlot(index) {
+    const values = model.follow.traces,
+      els = [];
+    const X = (t) => 44 + (t - 12) * 37,
+      Y = (v) => 229 - (v - 140) * 2.46;
+    for (const q of [140, 160, 180, 200, 220]) {
+      els.push(
+        line(44, Y(q), 526, Y(q), "#2e4b56"),
+        label(34, Y(q) + 4, q, "#b9cbd0", "end", 13),
+      );
+    }
+    for (const t of [12, 15, 18, 21, 25])
+      els.push(label(X(t), 252, "+" + t + " s", "#b9cbd0", "middle", 13));
+    const item = values[index];
+    for (const dx of [0, 2]) {
+      const x = X(item.start + dx);
+      els.push(
+        `<rect x="${x}" y="18" height="211" width="37" fill="${index ? amber : aqua}" opacity=".14"/>`,
+      );
+    }
+    [0, 1].forEach((i) =>
+      els.push(
+        path(
+          values[i].points.map(([t, v]) => [X(t), Y(v)]),
+          i ? amber : aqua,
+          i === index ? 3.5 : 1.75,
+          i ? 'stroke-dasharray="5 5"' : "",
+        ),
+      ),
+    );
+    return frame(
+      555,
+      268,
+      "Measured downward speed in mph by time after exit, jumps 186 and 187",
+      els,
+    );
+  }
+  function follow() {
+    const data = model.follow,
+      first = data.values[0],
+      next = data.values[1];
+    root.innerHTML = `<article class="wrap chapter">
+    ${kicker("SAVED QUESTION", "RETROSPECTIVE  /  JUMPS 186–198")}
+    <h1>Did the next run hold speed better?</h1>
+    <p class="deck">The pilot’s best three seconds were almost identical on these two jumps. A peak alone misses the interruptions.</p>
+    <div class="halves"><div class="slab">
+      <div class="key"><i></i> #186 &nbsp;<i class="gold dashed"></i> #187 · mph down</div>
+      <div id="continuity"></div>
+      <div class="segmented"><button data-run="0">Inspect #186</button><button data-run="1">Inspect #187</button></div>
+      <p class="caption">Shaded strips mark the two one-second intervals for the selected drop. Both fit inside 12–25 seconds after exit.</p>
+    </div><div class="copy"><div class="tag">First eligible match</div>
+      <h2>A smaller dip at nearly the same peak.</h2>
+      ${stats([
+        ["#186 · Largest drop", "13.2", "mph"],
+        ["#187 · Largest drop", "9.5", "mph"],
+      ])}
+      <p>Best three-second downward speed went from <strong>${fmt(first.score, 2)}</strong> to <strong>${fmt(next.score, 2)} mph.</strong> The largest fall between two one-second averages, two seconds apart, shrank by 3.7 mph.</p>
+      <p>GlideTrace keeps the question and checks each later jump. It takes the first eligible match, including a worse result.</p></div>
+    </div>
+    <section class="runlog">
+      <div class="linehead"><h2>Did it last?</h2><span class="tag">8 later matches</span></div>
+      <p>There was no consistent improvement. The eight later matches had a median drop of <strong>13.6 mph</strong>, close to the original 13.2. Conditions and intent can vary. This is a look back through one pilot’s log.</p>
+      <div class="stripchart">${data.values.map((r, i) => `<div class="stick ${i === 0 ? "base" : ""} ${r.reason ? "miss" : ""}" title="${r.reason || "Largest drop in mph"}"><b>${r.reason ? "—" : fmt(r.value)}</b><div style="height:${r.reason ? 4 : r.value * 2.6}px"></div><span>#${r.number}</span></div>`).join("")}</div>
+      <p class="caption">Largest drop in mph. The gold bar is the reference. A dash marks an excluded flight.</p>
+    </section>
+    ${note(
+      "See every result and skip",
+      `<p>These are historical comparisons. Jumps are shown in order. Both reported speed numbers use downward speed over the ground.</p>
+    <div class="tablewrap"><table><thead><tr><th>Jump</th><th>Drop · mph</th><th>Best 3 s · mph</th><th>Selection</th></tr></thead><tbody>
+    ${data.values.map((r, i) => `<tr><td>#${r.number}</td><td>${r.reason ? "—" : fmt(r.value)}</td><td>${r.reason ? "—" : fmt(r.score, 2)}</td><td>${r.reason || (i === 0 ? "Reference" : i === 1 ? "First match" : "Included")}</td></tr>`).join("")}</tbody></table></div>
+    <p>Same recorded clothing and speed task, complete timing, exit heights within 300 m, and similar modeled conditions at 3,000 m above sea level. The wind vectors differ by at most 5 m/s and density is within 5%. Early planned transitions and different effort are excluded if identified. The match rules are for this comparison only.</p>
+    <p>The later jumps span two days. Leaving out any one match gives a median of 12.2–15.1 mph. Varying estimated exit times within their proposed intervals puts the first two drops at 13.2 mph and 3.5–9.7 mph. The historical comparison cannot show what caused the change.</p>`,
+    )}
+    ${resultLink("canopy", "Look under canopy", "challenge", "Try jump 194")}</article>`;
+    const draw = (i) => {
+      byId("continuity").innerHTML = continuityPlot(i);
+      root
+        .querySelectorAll("[data-run]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", String(+b.dataset.run === i)),
+        );
+    };
+    bindAll("[data-run]", (b) => draw(+b.dataset.run));
+    draw(0);
+  }
+
+  function canopy() {
+    root.innerHTML = `<article class="wrap chapter"><div id="land-head"></div><div class="halves"><div class="slab" id="approaches"></div><div class="copy" id="landing-text" aria-live="polite"></div></div>
+    <div id="landing-nav"></div>
+    ${note(
+      "Which landings are comparable?",
+      `<p>In the original set, all 27 recordings had a usable approach segment. There were 52 possible same-day pairs, of which 25 had sufficiently similar locations, final courses and modeled winds. For two of those, the separation at 60 m stayed larger than the separation at estimated landing across the sampled sensitivity test. The first case was selected to illustrate this contrast. The second uses different days.</p>
+      <p>Both traces share one grid. No endpoint was moved to line up with its partner. The circles allow for estimated touchdown timing and reported position accuracy. The test varies the observed crossing height from 55 to 65 m and touchdown time by at least 2.5 seconds either way. The ranges are examples of sensitivity, without a probability attached.</p><p>Final ground courses must differ by at most 25°, modeled 60 m wind vectors by at most 3 m/s, and estimated endpoints by at most 400 m in the same field. The log lists a Spectre 170. Equipment on each jump, traffic and pilot intent are unverified. The plot does not grade landing technique. All heights refer to recorded flights.</p>`,
+    )}
+    ${resultLink("evidence", "Check the evidence", "follow", "Next-jump comparison")}</article>`;
+    function view(index, show, h = 60) {
+      const { a, b, numbers, spacing: s } = model.landings[index];
+      const title = byId("land-head"),
+        box = byId("approaches"),
+        copy = byId("landing-text");
+      title.innerHTML = `${kicker("JUMPS " + numbers.join(" & "), index ? "CANOPY  /  DIFFERENT DAYS" : "CANOPY  /  SAME DAY")}<h1>${index ? "A second pair of approaches." : "Close landings. Similar approaches?"}</h1>
+    <p class="deck">The estimated landing points were <strong>${fmt(s.touch)} m apart.</strong> What would you expect to see higher up?</p>`;
+      box.innerHTML = `<div class="linehead"><div class="key"><i></i> #${numbers[0]} <i class="gold dashed"></i> #${numbers[1]}</div><span class="mono">OVERHEAD VIEW</span></div>
+       <div id="approach-plot"></div><p class="caption">Circles show uncertainty around each estimated landing.</p>
+       ${show ? `<div class="segmented heights">${[120, 90, 60, 30, 0].map((q) => `<button data-height="${q}">${q ? q + " m" : "Landing"}</button>`).join("")}</div>` : ""}`;
+      const gate = (val) => {
+        byId("approach-plot").innerHTML = approachFrame(a, b, val, {
+          endsOnly: !show,
+        });
+        box
+          .querySelectorAll("[data-height]")
+          .forEach((el) =>
+            el.setAttribute("aria-pressed", String(+el.dataset.height === val)),
+          );
+        if (show) {
+          byId("range-gap").innerHTML = m(
+            fmt(val ? s.heights[val] : s.touch),
+            "m",
+          );
+          byId("range-label").textContent = val
+            ? "Spacing at " + val + " m above field"
+            : "Spacing at estimated landing";
+        }
+      };
+      if (show) {
+        copy.innerHTML = `<div class="readout" id="range-gap"></div><p class="eyeline" id="range-label"></p>
+      <h2>Farther apart at 60 m.</h2>
+      ${index || !["0", "1"].includes(landGuess) ? "" : `<p class="caption">${landGuess === "1" ? "You picked farther apart. The measurements agree." : "You picked closer together. Compare the spacing of the two circles at 60 m and at landing."}</p>`}
+      <p>${index ? "Across two days, the separation narrowed as the jumper descended." : "The paths were only 7.5 m apart at 120 m. They separated and then drew closer again."} Change the height to compare the tracks.</p>
+      <p>Final course difference <b>${fmt(s.course_diff)}°</b> · Modeled wind difference <b>${fmt(s.wind_diff, 2)} m/s</b>.</p>
+      <p class="caption">Allowing for height and timing shifts, the selected samples give ${fmt(s.height_low)}–${fmt(s.height_high)} m at height and ${fmt(s.touch_low)}–${fmt(s.touch_high)} m at landing. ${index ? "Conditions can change between days." : "The separation between those ranges is narrow. Treat this as an illustration."}</p>`;
+        bindAll("[data-height]", (el) => gate(+el.dataset.height));
+      } else {
+        copy.innerHTML = `<h2>At 60 m above the field, were the paths…</h2>
+        ${controls([choice(0, "Closer together"), choice(1, "Farther apart")])}
+        <button class="subtle" data-pick="skip">Reveal both paths ${arrow}</button>`;
+        bindAll("[data-pick]", (b) => {
+          landGuess = b.dataset.pick;
+          view(index, true);
+          byId("land-head").scrollIntoView({ block: "start" });
+        });
+      }
+      gate(h);
+      const nav = byId("landing-nav");
+      nav.innerHTML = show
+        ? `<button class="subtle" id="another">See the ${index ? "same-day pair" : "second pair"} ${arrow}</button> <button class="subtle" id="hide-paths">Reset</button>`
+        : "";
+      if (show) {
+        byId("another").onclick = () => view(+!index, true);
+        byId("hide-paths").onclick = () => view(index, false);
+      }
+    }
+    view(0, false);
+  }
+  function checkPlot(reveal) {
+    const d = model.proof.demo,
+      els = [],
+      X = (i) => 60 + i * 46,
+      Y = (x) => 220 - (x - 79) * 26;
+    const lo = (i) => [X(i), Y(d.observed[i])];
+    for (let v = 79; v <= 86; v += 1)
+      els.push(
+        line(60, Y(v), 520, Y(v), "#2e4c59"),
+        label(46, Y(v) + 4, v, "#ccd9dd", "end", 13),
+      );
+    els.push(
+      `<rect x="${X(3.5)}" y="22" width="138" height="198" fill="#fffcf8" opacity=".07"/>`,
+    );
+    for (const i of [0, 3, 6, 10])
+      els.push(
+        label(X(i), 242, "+" + fmt(d.times[i]) + " s", "#c6d8dc", "middle", 13),
+      );
+    for (const i of [1, 2])
+      els.push(
+        path(
+          [lo(3), ...d.pred[i].map((v, k) => [X(k + 4), Y(v)]), lo(7)],
+          i === 1 ? amber : aqua,
+          2.8,
+          i === 1 ? 'stroke-dasharray="5 4"' : "",
+        ),
+      );
+    for (const i of [0, 1, 2, 3, 7, 8, 9, 10])
+      els.push(dot(...lo(i), 3, ivory));
+    els.push(
+      path([0, 1, 2, 3].map(lo), ivory),
+      path([7, 8, 9, 10].map(lo), ivory),
+    );
+    if (reveal) {
+      for (const i of [4, 5, 6])
+        els.push(
+          dot(...lo(i), 5.5, ivory, 'stroke="#06202d" stroke-width="2"'),
+        );
+    } else els.push(label(X(5), 44, "3 HIDDEN FIXES", ivory, "middle", 12));
+    return frame(
+      584,
+      260,
+      "GPS and motion estimates of downward speed, meters per second",
+      els,
+    );
+  }
+  function evidencePage() {
+    const v = model.proof.rmse,
+      flights = model.proof.each;
+    root.innerHTML = `<article class="wrap chapter">
+    ${kicker("FIRST 27 JUMPS", "ONE PILOT  /  5,544 HIDDEN GPS READINGS")}
+    <h1>How well can we recover a missing speed?</h1>
+    <p class="deck">Hide three consecutive readings in a good stretch of flight. Estimate them two ways. Then look at what the GPS actually recorded.</p>
+    <div class="halves">
+      <div class="slab"><div class="linehead"><b>Jump 186</b><small>Downward speed · m/s</small></div>
+      <div id="hidden-plot"></div><div class="key"><i class="gold dashed"></i>GPS only <i></i>GPS + motion <i class="white"></i>Recorded</div>
+      <button id="unhide" class="cta"></button></div>
+      <div class="copy">
+        <div class="readout">${int(100 * (1 - v[2] / v[1]))}%</div><h2>lower error with motion data</h2>
+        <p>Over the full set of hidden readings, downward-speed error fell from ${fmt(v[1], 4)} to ${fmt(v[2], 4)} m/s. The combined model had lower error on every recording.</p>
+        <p>Both inputs came from a single FlySight 2. This checks agreement with held-out GPS. It does not establish absolute flight accuracy or improvement in the pilot.</p></div>
+    </div>
+    <div class="evidence-list">
+    ${note(
+      "How we checked the result",
+      `<p>Four staggered passes temporarily remove blocks of three interior GPS fixes, including velocity and altitude. The first and last fixes stay visible. Every method uses the same hidden blocks. Error here means the square root of the average squared difference from the hidden recorded speeds. Each hidden fix contributes once.</p>
+      <p>Linear interpolation scores ${fmt(v[0], 4)} m/s. A GPS-only smoother scores ${fmt(v[1], 4)} m/s. Adding motion from the same FlySight 2 gives ${fmt(v[2], 4)} m/s. The standard models also differ in tuning. When both use an identical fixed process setting with motion adaptation disabled, errors are ${fmt(v[3], 4)} and ${fmt(v[4], 4)} m/s respectively.</p>
+      <p>The combined estimate had lower error on 1,422 of 1,848 individual blocks. It can still miss on a given interval. Leaving out one jump day at a time gave pooled reductions of 33.5% to 36.3%.</p>
+      <p>The test uses repeated recordings by one pilot. Samples from a single jump are related. Altitude estimates did not improve over simple interpolation in this test. The study covers short artificial gaps, so longer GPS outages remain unproven. Reconstructed values never count toward a practice score.</p>`,
+    )}
+    ${note("Per-jump results", `<p>Root mean square error in downward speed, m/s. Results reflect the standard model settings.</p><div class="tablewrap"><table><thead><tr><th>Jump</th><th>Hidden</th><th>Linear</th><th>GPS</th><th>GPS + motion</th></tr></thead><tbody>${flights.map(([j, n, l, g, f]) => `<tr><td>#${j}</td><td>${n}</td><td>${fmt(l, 4)}</td><td>${fmt(g, 4)}</td><td>${fmt(f, 4)}</td></tr>`).join("")}</tbody></table></div>`)}
+    ${note("Did the pilot get better?", `<p>The log shows changes in performance. It cannot show that the software caused them. A personal best of 216.01 mph down over three seconds on #191 was a practice estimate. Of 14 speed runs, 12 had complete practice scores.</p><p>The later study froze a reference and eligibility rule. No later jump has yet met those conditions. No flight-performance benefit or outside user study is claimed here.</p>`)}
+    </div>
+    <div class="journal"><a class="subtle" href="index.html#proof">Check the next eight flights →</a><a class="subtle" href="evidence.pdf">First 27 · PDF ${arrow}</a><a class="subtle" href="methods.html">Read the methods ${arrow}</a></div>
+    <div class="journal"><a class="subtle" href="handout.pdf">Print the exercise and answer key · PDF ${arrow}</a><a class="subtle" href="coach.html">Step through the coach’s copy ${arrow}</a></div>
+    ${resultLink("about", "Meet the builder", "canopy", "Compare landings")}</article>`;
+    const show = (visible) => {
+      byId("hidden-plot").innerHTML = checkPlot(visible);
+      byId("unhide").textContent = visible
+        ? "Hide the three readings"
+        : "Reveal the three readings";
+      byId("unhide").setAttribute("aria-pressed", String(visible));
+      byId("unhide").onclick = () => show(!visible);
+    };
+    show(false);
+  }
+  function about() {
+    root.innerHTML = `<article class="wrap chapter">
+      ${kicker("GLIDETRACE", "INDEPENDENT PROJECT")}
+      <h1>Built for the walk back from landing.</h1>
+      <p class="deck">A skydiver wanted to know why a fast run felt uneven. The answer was in a handful of seconds scattered across thousands of samples.</p>
+      <div class="halves about"><section class="slab">
+        <div class="brand"><img src="mark.svg" width="32" height="32" alt="">GlideTrace</div>
+        <h2>What you can use today</h2>
+        <p>A working local prototype on Windows with WSL. Connect a FlySight 2 or import a folder. Open a jump and choose Self-coaching. Save one question to compare with later imports.</p>
+        <p>Review in a browser on the laptop or a paired phone. A Garmin Venu 3 is optional. Private recordings stay in the local library.</p>
+        <a class="subtle" href="#presentation">See the actual workflow ${arrow}</a>
+      </section><section class="copy">
+        <div class="eyeline">Designed and built by</div><h2>Arthur Shune</h2>
+        <p>Arthur is an aerospace engineer, skydiver and Senior Principal Systems Engineer at AST SpaceMobile. His earlier work included launch-vehicle navigation filters, mission design and flight dynamics.</p>
+        <p>That experience shaped a practical decision in GlideTrace. When two devices disagree about timing, the debrief keeps their observations visible and leaves the order unresolved.</p>
+        <p class="caption">M.S. in Aerospace Engineering, Georgia Institute of Technology. B.S. in Aerospace Engineering, Embry-Riddle Aeronautical University. GlideTrace is Arthur’s personal project. No employer endorsement is implied.</p>
+      </section></div>
+      <section class="slab export"><h2>Try it with a coach or a class</h2><p>Cover the answers on page two. Ask which dip cost speed, then use a second flight and a pair of approaches to see whether the explanation travels.</p>
+      <div class="journal"><a class="subtle" href="handout.pdf">Two-sided exercise · PDF ${arrow}</a><a class="subtle" href="coach.html">Coach review ${arrow}</a></div></section>
+      ${note("What this demonstration contains", `<p>The builder shares selected measurements from his own jumps. Precise dates and coordinates are omitted. This site replays precomputed measurements. It runs without an account and never connects to the pilot’s personal server. Your choices stay in this tab. The film shows the separate working application.</p><p>The debrief is for reviewing completed flights. Instructors and coaches can use it to discuss a brief and what actually happened. It gives no in-air commands, equipment decisions or landing grades.</p>`)}
+      ${note("Credits and access", `<p>The outside video shows the builder on jump 201. The speed cover is an illustration. Flight diagrams are generated directly from the recordings. The cover illustration was generated with OpenAI ImageGen. Both films use synthetic narration from OpenAI Sound. Weather context comes from NOAA’s HRRR model. Measurements use the pilot’s own FlySight 2 and Garmin Venu 3 logs. Typefaces are <a href="manrope-LICENSE.txt">Manrope</a> and <a href="ibmplexmono-LICENSE.txt">IBM Plex Mono</a>.</p><p><a href="review.html">Read the full text alternative</a> or <a href="evidence.pdf">download the one-page evidence sheet</a>.</p>`)}
+      ${resultLink("start", "Try jump 198", "evidence", "Evidence")}</article>`;
+  }
+  function film() {
+    const long = location.hash === "#presentation",
+      name = long ? "presentation" : "brief";
+    root.innerHTML = `<article class="wrap chapter">
+   ${kicker(long ? "8 MIN 56 S" : "2 MIN 13 S", long ? "RECORDED PRESENTATION" : "PRODUCT FILM")}
+   <h1>${long ? "Inside the debrief" : "One question at a time"}</h1>
+   <div class="movie"><video controls playsinline preload="metadata" poster="frame.jpg" src="${name}.mp4" aria-label="GlideTrace demonstration">
+    <track kind="captions" label="English" srclang="en" default></video>
+    <div id="read-along" aria-label="English captions in larger type"></div></div>
+   <div class="chapters" aria-label="Skip to section"></div>
+   <p class="caption">Personal flight data · Synthetic narration · ${long ? "Screen capture uses shifted dates and locations. The original analysis covers 27 jumps. Eight later jumps follow." : "Selected recordings from the latest eight flights."}</p>
+   <p class="unsupported" hidden>Playback unavailable in this browser. <a href="${name}.mp4" download>Open the MP4 locally</a> or <a href="${name}.html">read the transcript</a>.</p>
+   <div class="next"><a class="back" href="index.html">Try the replay</a><a class="back" href="${name}.html">Read transcript</a>
+    <a href="${name}.mp4" class="back" download>Save MP4</a>
+    ${route(long ? "film" : "presentation", long ? "Short film" : "Full presentation")}</div>
+   </article>`;
+    const v = root.querySelector("video");
+    const text = JSON.parse(byId("subtitles").textContent)[name];
+    const file = URL.createObjectURL(new Blob([text], { type: "text/vtt" }));
+    // Supply large text beneath small players even if native captions are hidden.
+    const seconds = (t) => t.split(":").reduce((s, n) => s * 60 + Number(n), 0);
+    const lines = text
+      .trim()
+      .split(/\n\n+/)
+      .slice(1)
+      .map((block) => {
+        const [range, ...words] = block.split("\n"),
+          [start, end] = range.split(" --> ").map(seconds);
+        return { start, end, words: words.join(" ") };
+      });
+    const read = byId("read-along");
+    const follow = () => {
+      const word = lines.find(
+        (c) => c.start <= v.currentTime && v.currentTime < c.end,
+      );
+      const current =
+        word?.words ||
+        (v.currentTime < 0.25
+          ? "English captions"
+          : v.ended
+            ? "End of film"
+            : "");
+      if (read.textContent !== current) read.textContent = current;
+    };
+    for (const k of ["timeupdate", "seeking", "seeked", "ended"])
+      v.addEventListener(k, follow);
+    follow();
+    const track = v.querySelector("track");
+    track.src = file;
+    // WebKit resets the default external track while enumerating embedded MP4
+    // tracks. Restore it once after metadata, without overriding later user choices.
+    const captions = () => {
+      if (
+        ![...v.textTracks].some(
+          (t) => t !== track.track && t.mode === "showing",
+        )
+      )
+        track.track.mode = "showing";
+    };
+    captions();
+    v.addEventListener("loadedmetadata", captions, { once: true });
+    const error = () => {
+      root.querySelector(".unsupported").hidden = false;
+    };
+    v.addEventListener("error", error);
+    if (v.error) error();
+    const chapters = long ? [[0, "Video"], [27, "Two dips"], [110, "Import"], [193, "Next jump"], [233, "Canopy"], [292.5, "Clocks"], [352, "Evidence"], [391, "Two exits"], [452.8, "Wingsuit"], [475.25, "New test"], [497, "Builder"]] : [[0, "Video"], [27, "Two exits"], [65, "Dips"], [77, "Wind"], [88.8, "Wingsuit"], [111.25, "New test"]];
+    const container = root.querySelector(".chapters");
+    container.innerHTML = chapters
+      .map(
+        ([t, s]) =>
+          `<button data-seek="${t}"><small>${Math.floor(t / 60)}∶${String(Math.floor(t % 60)).padStart(2, "0")}</small> ${s}</button>`,
+      )
+      .join("");
+    let retry;
+    bindAll("[data-seek]", (el) => {
+      clearTimeout(retry);
+      if (v.error) {
+        error();
+        return;
+      }
+      const at = Number(el.dataset.seek);
+      v.currentTime = at;
+      v.scrollIntoView({ block: "center" });
+      v.play().catch(() => {});
+      // A WebKit decoder can stall after repeated seeks even with the next
+      // seconds already buffered. Restart once, never after a pause or a new seek.
+      retry = setTimeout(() => {
+        if (
+          v.paused ||
+          v.seeking ||
+          v.error ||
+          v.readyState !== 2 ||
+          Math.abs(v.currentTime - at) > 0.22
+        )
+          return;
+        for (let i = 0; i < v.buffered.length; i++)
+          if (v.buffered.start(i) <= at + 0.1 && v.buffered.end(i) > at + 1) {
+            const show = track.track.mode === "showing";
+            v.load();
+            v.addEventListener(
+              "loadedmetadata",
+              () => {
+                if (show) captions();
+                v.currentTime = at;
+              },
+              { once: true },
+            );
+            v.play().catch(() => {});
+            break;
+          }
+      }, 1800);
+    });
+    stopFilm = () => {
+      clearTimeout(retry);
+      v.removeEventListener("error", error);
+      v.removeEventListener("loadedmetadata", captions);
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+      URL.revokeObjectURL(file);
+    };
+  }
+  const screens = {
+    start,
+    reveal,
+    challenge,
+    follow,
+    canopy,
+    evidence: evidencePage,
+    about,
+    film,
+    presentation: film,
+  };
+  document.querySelector(".skip").onclick = (e) => {
+    e.preventDefault();
+    root.focus({ preventScroll: true });
+    root.scrollIntoView({ block: "start" });
+  };
+  function closeMenu() {
+    byId("nav").classList.remove("open");
+    byId("menu").setAttribute("aria-expanded", "false");
+  }
+  byId("menu").onclick = () => {
+    const open = byId("nav").classList.toggle("open");
+    byId("menu").setAttribute("aria-expanded", String(open));
+    if (open) byId("nav").querySelector("a").focus();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "Escape" &&
+      byId("menu").getAttribute("aria-expanded") === "true"
+    ) {
+      closeMenu();
+      byId("menu").focus();
+    }
+  });
+  byId("nav").addEventListener("click", closeMenu);
+  function render() {
+    if (stopFilm) {
+      stopFilm();
+      stopFilm = null;
+    }
+    if (stopPlayer) {
+      stopPlayer();
+      stopPlayer = null;
+    }
+    closeMenu();
+    const key = location.hash.slice(1);
+    const name = Object.prototype.hasOwnProperty.call(screens, key)
+      ? key
+      : "start";
+    const active = name === "challenge" || name === "reveal" ? "start" : name;
+    byId("nav")
+      .querySelectorAll("a")
+      .forEach((a) => {
+        if (a.hash === "#" + active) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    document.body.dataset.page = name;
+    screens[name]();
+    root.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash !== "#content") render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
