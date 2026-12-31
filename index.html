@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px}footer div{margin-ri
 <button class="plain" id="share" aria-label="Copy moment"><svg><use href="#chain"/></svg>Copy moment</button></div>
 <div class="frame" id="solo">
 <div class="cinema" id="cinema">
-<div class="picture"><video muted playsinline preload="metadata" poster="frame.jpg" id="v" aria-label="Outside view of Arthur in a blue wingsuit" aria-describedby="clipdescription" src="reach.mp4"></video>
+<div class="picture"><video muted playsinline preload="metadata" poster="frame.jpg" id="v" aria-label="Outside view of Arthur in a blue wingsuit" aria-describedby="clipdescription"></video>
 <div class="stamp" id="plate">Jump 201</div><div id="clock">+34.5 s</div>
 <button id="bigPlay" class="round" aria-label="Play six-second clip"><svg><use href="#go"/></svg></button></div>
 <div class="transport"><button id="play" aria-label="Play"><svg><use href="#go"/></svg></button><button id="back" aria-label="Previous frame"><svg style="transform:scaleX(-1)"><use href="#step"/></svg></button>
@@ -136,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 34px}footer div{margin-ri
 <p id="fallback" role="status" hidden></p>
 <div id="all" class="frame compare" hidden>
 <div id="matrix"></div><div class="transport"><button id="sync" aria-label="Play all three clips"></button><input id="syncSeek" type="range" min="0" max="5.6" value="0" step=".001" aria-label="Aligned playback position"><span class="mono" id="syncTime"></span><button id="syncPace" aria-label="Change speed for all clips">0.5×</button></div>
+<p class="hint" id="buffer" role="status" hidden></p>
 <p class="hint">All three start one second before the first wrist peak. The interval measures the time between two peaks. A shorter interval doesn’t tell us which pull was better.</p>
 </div>
 <div class="listtop"><h2>Three practice pulls</h2><button class="plain" id="pair" aria-pressed="false"><svg><use href="#compare"/></svg>Play side by side</button></div>
@@ -319,7 +320,12 @@ function syncPoint(t,manual){
   $('tile'+i).classList.toggle('inrange',t>=1&&t<=1+Number(rows[i].span))
  })
 }
+function buffering(message=''){
+ $('buffer').hidden=!message
+ $('buffer').textContent=message
+}
 function stopAll(){
+ buffering()
  ++pass;waiting=false;stream.forEach(v=>v.pause())
  $('sync').innerHTML=icon('go');$('sync').setAttribute('aria-label','Play all three clips')
 }
@@ -337,10 +343,42 @@ function followSync(token){
  }
  requestAnimationFrame(()=>followSync(token))
 }
-async function syncPlay(){
+// A WebKit media clock can stay parked on the initial seek even after
+// loadeddata. Monitor the actual playhead and offer a manual fallback.
+function watchSync(token,recovered){
+ let last=+M.value,changed=performance.now()
+ const check=()=>{
+  if(token!==pass||!compare)return
+  const t=+M.value,now=performance.now()
+  if(Math.abs(t-last)>.04){
+   last=t;changed=now
+   if(!$('buffer').hidden)buffering()
+  }else if(now-changed>6500&&!recovered){
+   stopAll()
+   stream.forEach((v,i)=>{
+    const at=clamp(t+rows[i].offset,0,5.99)
+    v.src=rows[i].slug+'.mp4#t='+at.toFixed(3)
+    v.currentTime=at
+   })
+   buffering('Restarting the clips at the same moment…')
+   syncPlay(true)
+   return
+  }else if(now-changed>13000){
+   stopAll()
+   buffering('Playback stalled. Drag the slider to compare frames, or select a single clip below.')
+   return
+  }else if(now-changed>800&&$('buffer').hidden){
+   buffering('Loading all three clips… You can also drag the slider.')
+  }
+  setTimeout(check,350)
+ }
+ setTimeout(check,850)
+}
+async function syncPlay(recovered=false){
  if(waiting||stream.some(v=>!v.paused)){stopAll();return}
  const token=++pass
  if(+M.value>5.56)syncPoint(0,true)
+ watchSync(token,recovered===true)
  $('sync').innerHTML=icon('halt');$('sync').setAttribute('aria-label','Pause all clips')
  waiting=true
  try{
@@ -350,14 +388,14 @@ async function syncPlay(){
   const t=Math.min(...stream.map((v,i)=>v.currentTime-rows[i].offset))
   if(stream.some((v,i)=>Math.abs(v.currentTime-rows[i].offset-t)>.13))syncPoint(Math.max(0,t),true)
   followSync(token)
- }catch(e){if(token!==pass)return;stopAll();flash('Use the slider to review all three frames.')}
+ }catch(e){if(token!==pass)return;stopAll();buffering('Playback is unavailable. Drag the slider to compare frames, or select one clip below.')}
 }
 function together(t=0,start=true){
  V.pause();stopAll();compare=true;syncUI()
  $('flightTitle').textContent="Three reaches on two jumps"
  $('flightLead').textContent='I lined up the clips at the first wrist peak. Watch when the wings spread again.'
  if(!stream.length){
- $('matrix').innerHTML=rows.map((r,i)=>`<div id="tile${i}"><video playsinline muted preload="metadata" poster="${r.img}" aria-label="${r.label} synchronized" src="${r.slug}.mp4"></video><div class="between"><b>${r.label}</b><span>${r.span} s</span></div><div class="duration"><i style="left:17.857%;width:${+r.span/5.6*100}%"></i><u id="pin${i}"></u></div></div>`).join('')
+ $('matrix').innerHTML=rows.map((r,i)=>`<div id="tile${i}"><video playsinline muted preload="auto" poster="${r.img}" aria-label="${r.label} synchronized" src="${r.slug}.mp4"></video><div class="between"><b>${r.label}</b><span>${r.span} s</span></div><div class="duration"><i style="left:17.857%;width:${+r.span/5.6*100}%"></i><u id="pin${i}"></u></div></div>`).join('')
  stream=q('#matrix video')
  }
  syncPoint(t,true);if(start)syncPlay()
@@ -367,7 +405,7 @@ $('pair').onclick=()=>{
  else together()
  if($('view-flight').getBoundingClientRect().top<0)$('view-flight').scrollIntoView({block:'start'})
 }
-$('sync').onclick=syncPlay;M.oninput=()=>{stopAll();syncPoint(+M.value,true)}
+$('sync').onclick=()=>syncPlay();M.oninput=()=>{stopAll();syncPoint(+M.value,true)}
 $('syncPace').onclick=()=>{syncRate=syncRate===.5?1:.5;stream.forEach(v=>v.playbackRate=syncRate);$('syncPace').textContent=syncRate+'×'}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){V.pause();stopAll()}})
 $('share').onclick=async()=>{
