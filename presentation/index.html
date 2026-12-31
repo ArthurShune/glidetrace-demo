@@ -342,9 +342,9 @@ function chapters(on){
  panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));
  if(on)panel.scrollIntoView({block:'nearest'})
 }
-let timer,loadTimer,stamp=0;
+let timer,loadTimer,finishTimer,stamp=0;
 function clean(){
- ++stamp;clearTimeout(timer);clearTimeout(loadTimer);$('loading').hidden=true
+ ++stamp;clearInterval(finishTimer);clearTimeout(timer);clearTimeout(loadTimer);$('loading').hidden=true
 }
 function fail(){
  clean();$('fallback').hidden=false;
@@ -359,6 +359,11 @@ function play(at=0){
  if(v.error)v.load();
  if(at>0||v.currentTime>0)v.currentTime=at;
  open();
+ // Some media engines can stop on the last frame without firing ended.
+ finishTimer=setInterval(()=>{
+   if(current() && Number.isFinite(v.duration) && v.duration>0 &&
+      v.currentTime>v.duration-1/24 && !v.seeking && (!v.paused||v.ended)) finish()
+ },250);
  stage.scrollIntoView({block:'nearest'});
  loadTimer=setTimeout(()=>{if(current()&&v.readyState<3)$('loading').hidden=false},700);
  // Some media engines finish seeking before playback resumes. Retry once at the same point.
@@ -386,10 +391,13 @@ v.addEventListener('timeupdate',()=>{
 });
 v.addEventListener('playing',()=>{$('fallback').hidden=true;$('loading').hidden=true});
 v.addEventListener('error',fail);
-v.addEventListener('ended',()=>{clean();showCredits(true);
+function finish(){
+ if(!cover.hidden)return;
+ clean();v.pause();showCredits(true);
  document.querySelector('.subtitle').innerHTML='Which jump would you pick?<br>Try the comparison below.';
  document.querySelector('.compare').focus({preventScroll:true})
-});
+}
+v.addEventListener('ended',finish);
 cover.addEventListener('click',()=>play());
 showCredits(true)
 })();
