@@ -265,6 +265,25 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 
 #qcase{text-wrap:balance}
 
+.hold{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:1.5em 0 1.75em}
+.hold h3{margin:.35em 0}
+.hold .switch{margin-top:1em;width:fit-content}
+.hold .switch button{min-height:42px}
+.holdCheck{padding:1.2em 1.4em;border:1px solid #304c63;background:#101f31;border-radius:1em}
+.holdResult,.holdScaleText{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+.holdResult b{font-size:clamp(1.5em,2.7vw,2.3em);color:var(--sky);letter-spacing:-.045em;line-height:1.2}
+.holdResult span{font-weight:640}
+.holdScale{height:.85em;position:relative;background:#39536a;border-radius:.25em;margin:1.15em 0 .4em;overflow:hidden}
+.holdScale i,.holdScale b{position:absolute;height:100%}
+.holdScale i{left:36.97%;width:21.82%;background:repeating-linear-gradient(115deg,#533f2d 0 4px,#a88455 4px 6px)}
+.holdScale b{left:18.18%;width:18.18%;background:var(--sky)}
+.holdScaleText{color:var(--muted);font:.83em Plex,monospace}
+.holdScaleText span:nth-child(2){margin-right:4.24%;color:var(--gold)}
+.holdCheck p{margin-top:1em;min-height:4.6em}
+.hold+.ask{border-block:1px solid var(--line);padding:1.2em 0;max-width:none}
+@media(max-width:800px){.hold{grid-template-columns:1fr;gap:1em;padding-top:.9em}.hold .switch{width:100%;font-size:13px}.hold .switch button{flex:1;padding:6px 1px}.holdCheck{padding:1em}.holdCheck p{min-height:6.2em}.holdResult span{font-size:.93em}}
+
+
 </style></head>
 <body>
 <main>
@@ -328,12 +347,27 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 <button class="roll" id="again">Replay both stretches</button>
 <p class="caption" id="rate">Start the two stretches together to see where they separate.</p>
 </div></div>
-<div class="ask"><span>Next debrief</span><p>Can I repeat that glide on a longer straight leg? I’d check the entire leg and see how long the change lasts.</p></div>
+<section class="hold" aria-labelledby="holdTitle">
+<div class="holdLead">
+<p class="kicker">Jump 209 &nbsp; / &nbsp; Estimated air glide</p>
+<h3 id="holdTitle">How long did it last?</h3>
+<p>I picked six seconds from memory. GlideTrace checked every straight section, leaving out practice, turns and the time I needed to get ready to deploy.</p>
+<div class="switch" id="lengths" role="group" aria-label="Check glide over a longer time">
+<button aria-pressed="true">6 seconds</button><button aria-pressed="false">10 seconds</button><button aria-pressed="false">20 seconds</button></div></div>
+<div class="holdCheck" aria-live="polite">
+<div class="holdResult"><b id="holdGlide">1.93 ∶ 1</b><span id="holdSpeed">96.6 mph forward</span></div>
+<div class="holdScale" aria-hidden="true"><i></i><b id="holdBar"></b></div>
+<div class="holdScaleText" aria-hidden="true"><span>48 s</span><span>Turn</span><span>81 s</span></div>
+<p id="holdWhy">54 to 60 seconds after exit. For each foot I descended, I traveled an estimated 1.93 feet through the air.</p>
+</div>
+</section>
+<div class="ask"><span>Near 95 mph</span><p>My median descent dropped from 57.5 mph on #208 to 53.4 on #209. I had one steady six-second stretch on the first jump and three on the second. I’ll look for that change again.</p></div>
 <details><summary>How I chose the six seconds and checked the wind</summary>
 <div class="notes">
 <p><b>Why here?</b> I picked 54–60 seconds after exit from memory and compared it with the six seconds immediately before it. GPS course stayed within a 5° range across all twelve seconds. The practice reach came earlier and the turn came later. #208 was already turning at this point.</p>
 <p><b>What changed?</b> Average horizontal ground speed rose from 99.3 to 103.5 mph. Descent slowed from 57.9 to 50.2 mph. The plot starts both paths at zero and divides horizontal ground distance by GPS height lost for glide. Moving the comparison one second earlier gives the same direction of change.</p>
 <p><b>How much was wind?</b> Subtracting NOAA HRRR forecast winds gives an estimated horizontal airspeed of 94.3 then 96.6 mph. Estimated glide through the air rose from 1.64 to 1.94. Wind and GPS uncertainty matter over six seconds. Vertical air movement is unknown.</p>
+<p><b>Why are there different glide numbers?</b> The replay uses GPS height lost. The duration check uses the recorded descent rate integrated over time, so the same six seconds give 1.93 instead of 1.94. Some of that glide came with a drop in airspeed of about 4 mph. For the 95 mph check, I compared height loss over separate steady six-second blocks within 3 mph of that speed. The highlighted stretch has no extra vote.</p>
 <p><b>What can the sensors tell us?</b> FlySight and a chest strap measured rotation. I checked their timing using aircraft and canopy motion. The plots show one-second root mean square rates. Neither sensor measures my gaze, arch or wing tension. This is one observation to test again.</p>
 </div></details>
 
@@ -726,6 +760,19 @@ const line=(x,y,X,Y,color=grid,width=1,attr='')=>`<path d="M${x},${y} L${X},${Y}
  path=(p,color,attr='')=>`<path d="M${p.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join('L')}" stroke-width="2.8" stroke="${color}" ${attr}/>`,
  dot=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="#081827" stroke-width="2" fill="${c}"/>`;
 const press=(b,on)=>b.setAttribute('aria-pressed',String(on))
+const durations=[
+ [54,60,'1.93 ∶ 1','96.6 mph forward',$('holdWhy').textContent],
+ [50.2,60.2,'1.79 ∶ 1','96.0 mph forward','My best ten seconds started at 50.2 seconds and ended just before the turn. Forward speed was almost the same, but I lost more height per second.'],
+ [67.4,81.067,'13.7 seconds','Longest straight stretch','No continuous 20 seconds qualified. The longest section was after the turn. GlideTrace keeps the two legs separate.']
+];
+const checks=[...$('lengths').children];
+checks.forEach((button,i)=>button.onclick=()=>{
+ const [start,end,glideLabel,speed,why]=durations[i];
+ checks.forEach((b,j)=>press(b,j===i));
+ put('holdGlide',glideLabel);put('holdSpeed',speed);put('holdWhy',why)
+ $('holdBar').style.left=((start-48)/33*100)+'%';
+ $('holdBar').style.width=((end-start)/33*100)+'%';
+});
 const scan=$('scan'),again=$('again'),device=[...$('device').children]
 let sensor=0,boundA,boundB,clock=6,loop=0,rolling=false
 const rms=r=>Math.sqrt(r.reduce((a,v)=>a+v*v,0)/r.length)
