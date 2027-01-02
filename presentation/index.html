@@ -297,7 +297,7 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 <div class="credit"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m2 29 6-16L26 5 15 17l-6 12zm11-5L31 7l-7 20-5-6-5 10z"/></svg>Arthur Shune<span class="by">SkyMesa Systems Inc.</span></div>
 <div class="copy"><h1>GlideTrace</h1>
 <p class="subtitle">Two speed runs at 208 mph.<br>Which one was steadier?</p>
-<div class="actions"><button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4q0-2.3 2.1-1.1l14.2 8.4q2.1 1.3 0 2.6L7.1 21.7Q5 22.9 5 20.6z"/></svg>Play film<span>3:55</span></button><a id="jumpCase" href="#wingsuit">Wingsuit replay <span aria-hidden="true">↓</span></a></div></div>
+<div class="actions"><button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.4q0-2.3 2.1-1.1l14.2 8.4q2.1 1.3 0 2.6L7.1 21.7Q5 22.9 5 20.6z"/></svg>Play film<span>4:20</span></button><a id="jumpCase" href="#wingsuit">Wingsuit replay <span aria-hidden="true">↓</span></a></div></div>
 <img src="../wingsuit.jpg" width="936" height="624" fetchpriority="high" alt="Arthur Shune above the desert on his first wingsuit jump">
 <span class="onfilm">WINGSUIT &nbsp; / &nbsp; #201</span>
 <svg class="skyline" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
@@ -316,7 +316,7 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 <a class="compare" href="../compare.html">Try the comparison →</a>
 </nav>
 <section class="chapters" id="chapters" aria-label="Chapters" hidden>
-<button type="button" data-seek="0"><time datetime="PT0S">0:00</time>Two jumps at 208 mph</button><button type="button" data-seek="19.75"><time datetime="PT19.75S">0:19</time>Why I built GlideTrace</button><button type="button" data-seek="40.75"><time datetime="PT40.75S">0:40</time>From FlySight to a saved test</button><button type="button" data-seek="70.0"><time datetime="PT70.0S">1:10</time>The first match</button><button type="button" data-seek="77.0"><time datetime="PT77.0S">1:17</time>Did it last?</button><button type="button" data-seek="111.25"><time datetime="PT111.25S">1:51</time>Two canopy approaches</button><button type="button" data-seek="132.5"><time datetime="PT132.5S">2:12</time>Checking the clocks</button><button type="button" data-seek="166.75"><time datetime="PT166.75S">2:46</time>The six seconds I want to repeat</button><button type="button" data-seek="198.75"><time datetime="PT198.75S">3:18</time>Testing the measurements</button><button type="button" data-seek="219.0"><time datetime="PT219.0S">3:39</time>A question for instructors</button>
+<button type="button" data-seek="0"><time datetime="PT0S">0:00</time>Two jumps at 208 mph</button><button type="button" data-seek="19.75"><time datetime="PT19.75S">0:19</time>Why I built GlideTrace</button><button type="button" data-seek="40.75"><time datetime="PT40.75S">0:40</time>From FlySight to a saved test</button><button type="button" data-seek="70.0"><time datetime="PT70.0S">1:10</time>The first match</button><button type="button" data-seek="77.0"><time datetime="PT77.0S">1:17</time>Did it last?</button><button type="button" data-seek="111.25"><time datetime="PT111.25S">1:51</time>Two canopy approaches</button><button type="button" data-seek="132.5"><time datetime="PT132.5S">2:12</time>Checking the clocks</button><button type="button" data-seek="166.75"><time datetime="PT166.75S">2:46</time>The six seconds I want to repeat</button><button type="button" data-seek="195.25"><time datetime="PT195.25S">3:15</time>Did the improvement hold up?</button><button type="button" data-seek="223.75"><time datetime="PT223.75S">3:43</time>Testing the measurements</button><button type="button" data-seek="244.0"><time datetime="PT244.0S">4:04</time>A question for instructors</button>
 <p class="fine">Arthur Shune narrates his own jumps. The cover shows wrist movement on jump 201. The import example uses shifted dates and locations. <a href="../summary.pdf">One-page overview</a></p>
 </section>
 </article>
@@ -361,13 +361,14 @@ h1{font-size:clamp(38px,8.2cqw,138px);line-height:.99;letter-spacing:-.065em;mar
 <p id="holdWhy">54 to 60 seconds after exit. For each foot I descended, I traveled an estimated 1.93 feet through the air.</p>
 </div>
 </section>
-<div class="ask"><span>Near 95 mph</span><p>My median descent dropped from 57.5 mph on #208 to 53.4 on #209. I had one steady six-second stretch on the first jump and three on the second. I’ll look for that change again.</p></div>
+<div class="ask"><span>Near 95 mph</span><p>At a similar forward airspeed, my median sink rate fell <b>4.1 mph</b>. GlideTrace found one steady six-second stretch on #208 and three on #209. I want to see if that holds on another day.</p></div>
 <details><summary>How I chose the six seconds and checked the wind</summary>
 <div class="notes">
 <p><b>Why here?</b> I picked 54–60 seconds after exit from memory and compared it with the six seconds immediately before it. GPS course stayed within a 5° range across all twelve seconds. The practice reach came earlier and the turn came later. #208 was already turning at this point.</p>
 <p><b>What changed?</b> Average horizontal ground speed rose from 99.3 to 103.5 mph. Descent slowed from 57.9 to 50.2 mph. The plot starts both paths at zero and divides horizontal ground distance by GPS height lost for glide. Moving the comparison one second earlier gives the same direction of change.</p>
 <p><b>How much was wind?</b> Subtracting NOAA HRRR forecast winds gives an estimated horizontal airspeed of 94.3 then 96.6 mph. Estimated glide through the air rose from 1.64 to 1.94. Wind and GPS uncertainty matter over six seconds. Vertical air movement is unknown.</p>
-<p><b>Why are there different glide numbers?</b> The replay uses GPS height lost. The duration check uses the recorded descent rate integrated over time, so the same six seconds give 1.93 instead of 1.94. Some of that glide came with a drop in airspeed of about 4 mph. For the 95 mph check, I compared height loss over separate steady six-second blocks within 3 mph of that speed. The highlighted stretch has no extra vote.</p>
+<p><b>Why are there different glide numbers?</b> The replay uses GPS height lost. The duration check uses the recorded descent rate integrated over time, so the same six seconds give 1.93 instead of 1.94. Some of that glide came with a drop in airspeed of about 4 mph.</p>
+<p><b>How did the two flights compare?</b> GlideTrace kept separate six-second stretches at 92–98 mph forward after wind correction. On #208 the one match had a sink rate of 57.5 mph. On #209 the three rates were 50.1, 53.4 and 54.9 mph. The middle value was 53.4 mph. My pick overlaps the first match on #209 and counts only once.</p>
 <p><b>What can the sensors tell us?</b> FlySight and a chest strap measured rotation. I checked their timing using aircraft and canopy motion. The plots show one-second root mean square rates. Neither sensor measures my gaze, arch or wing tension. This is one observation to test again.</p>
 </div></details>
 
@@ -625,49 +626,75 @@ about 40 feet farther
 00:03:12.210 --> 00:03:15.050
 and lost about 70 feet less altitude.
 
-00:03:15.430 --> 00:03:18.250
+00:03:15.660 --> 00:03:17.850
+I picked those six seconds myself.
+
+00:03:18.480 --> 00:03:21.860
+Would that improvement hold up
+if I looked at both jumps?
+
+00:03:22.490 --> 00:03:25.270
+GlideTrace left out my turns
+and practice pulls
+
+00:03:25.270 --> 00:03:29.380
+and compared steady flight at about
+95 miles an hour forward.
+
+00:03:30.030 --> 00:03:33.400
+On my first Swift flight,
+it found one six-second stretch.
+
+00:03:33.750 --> 00:03:35.600
+On my second, three.
+
+00:03:36.130 --> 00:03:39.610
+And my median sink rate was about
+4 miles an hour lower.
+
+00:03:40.430 --> 00:03:43.250
 Now I’ve got something I can try
 to repeat.
 
-00:03:18.995 --> 00:03:22.545
+00:03:43.995 --> 00:03:47.545
 I used to work on navigation
 for launch vehicles.
 
-00:03:22.545 --> 00:03:25.385
+00:03:47.545 --> 00:03:50.385
 One thing I learned was to test
 the measurements.
 
-00:03:26.245 --> 00:03:29.410
+00:03:51.245 --> 00:03:54.410
 So I hid short stretches of good GPS data
 
-00:03:29.410 --> 00:03:32.045
+00:03:54.410 --> 00:03:57.045
 across 35 of my own jumps.
 
-00:03:32.745 --> 00:03:34.955
+00:03:57.745 --> 00:03:59.955
 Adding motion from the same recorder
 
-00:03:34.955 --> 00:03:38.580
+00:03:59.955 --> 00:04:03.580
 cut the error in estimated fall rate
 by 37 percent.
 
-00:03:39.245 --> 00:03:40.660
+00:04:04.245 --> 00:04:05.660
 That tests the software.
 
-00:03:40.660 --> 00:03:41.830
+00:04:05.660 --> 00:04:06.830
 To test the teaching,
 
-00:03:41.830 --> 00:03:45.860
+00:04:06.830 --> 00:04:10.860
 I’d give two groups of students
 a jump they’ve never seen.
 
-00:03:46.745 --> 00:03:48.595
+00:04:11.745 --> 00:04:13.595
 Can the students who used GlideTrace
 
-00:03:48.595 --> 00:03:52.315
+00:04:13.595 --> 00:04:17.315
 find the moment that matters
 and explain it to their coach?
 
-00:03:52.315 --> 00:03:54.005
+00:04:17.315 --> 00:04:19.005
 That’s what I want to find out.
 </script>
 <script>
@@ -676,6 +703,15 @@ That’s what I want to find out.
 const $=id=>document.getElementById(id),v=$('player'),cover=$('cover'),start=$('play'),panel=$('chapters'),toggle=$('scenes'),stage=$('stage');
 const track=v.querySelector('track');
 const captionsURL=URL.createObjectURL(new Blob([$('cues').textContent],{type:'text/vtt'}));
+// On a narrow phone, the controls push bottom captions over the two flight rows.
+const narrow=matchMedia('(max-width: 600px)');
+function placeComparisonCaptions(){
+ for(const cue of Array.from(track.track.cues||[])){
+  if(cue.startTime>=195.25 && cue.startTime<223.75)cue.line=narrow.matches?0:'auto'
+ }
+}
+track.addEventListener('load',placeComparisonCaptions);
+narrow.addEventListener('change',placeComparisonCaptions);
 track.src=captionsURL;
 const showCredits=on=>{
  cover.hidden=!on;
@@ -695,13 +731,16 @@ function fail(){
  if(v.error||v.readyState===0)showCredits(true)
 }
 function play(at=0){
+ const replay=!cover.hidden&&cover.classList.contains('outro');
  clean();const token=stamp;
  $('fallback').hidden=true;chapters(false);showCredits(false);
  v.focus({preventScroll:true});
  const current=()=>token===stamp;
  const open=()=>v.play().catch(e=>{if(current()&&e.name!=='AbortError')fail()});
- if(v.error)v.load();
- if(at>0||v.currentTime>0)v.currentTime=at;
+ // Start a fresh stream on replay. Seeking backward from the ended stream can stall WebKit.
+ if(replay){v.src='../pitch.mp4';v.load()}
+ else if(v.error)v.load();
+ if(at>0||(!replay&&v.currentTime>0))v.currentTime=at;
  open();
  // Some media engines can stop on the last frame without firing ended.
  finishTimer=setInterval(()=>{
@@ -709,7 +748,7 @@ function play(at=0){
       v.currentTime>v.duration-1/24 && !v.seeking && (!v.paused||v.ended)) finish()
  },250);
  stage.scrollIntoView({block:'nearest'});
- loadTimer=setTimeout(()=>{if(current()&&v.readyState<3)$('loading').hidden=false},700);
+ loadTimer=setTimeout(()=>{if(current()&&!v.paused&&v.readyState<3&&Math.abs(v.currentTime-at)<.25)$('loading').hidden=false},700);
  // Some media engines finish seeking before playback resumes. Retry once at the same point.
  const check=(retry,begin)=>{
   if(!current()||v.ended||v.paused||v.error||Math.abs(v.currentTime-at)>.25)return
@@ -730,10 +769,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){chap
 const buttons=[...panel.querySelectorAll('button')];
 buttons.forEach(b=>b.onclick=()=>play(Number(b.dataset.seek)));
 v.addEventListener('timeupdate',()=>{
+ if(!v.seeking&&v.readyState>=2)$('loading').hidden=true;
  const active=buttons.filter(b=>Number(b.dataset.seek)<=v.currentTime).at(-1)
  for(const b of buttons)b.classList.toggle('current',b===active)
 });
-v.addEventListener('playing',()=>{$('fallback').hidden=true;$('loading').hidden=true});
+v.addEventListener('playing',()=>{clearTimeout(loadTimer);$('fallback').hidden=true;$('loading').hidden=true});
+v.addEventListener('pause',()=>{if(v.paused){clearTimeout(loadTimer);$('loading').hidden=true}});
 v.addEventListener('error',fail);
 function finish(){
  if(!cover.hidden)return;
@@ -959,4 +1000,3 @@ if('ResizeObserver' in window){
 }else window.addEventListener('resize',resize)
 })();
 </script></body></html>
-
